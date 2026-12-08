@@ -475,6 +475,10 @@
 
     @media (max-width: 480px) {
       .tg-mini bdi { display: none; }
+      .top-actions { gap: 5px; }
+      .lang-btn { padding: 8px 11px !important; }
+      .brand .logo { width: 38px; height: 38px; }
+      .brand h1 { font-size: 17px; }
       .btn-get-small { padding: 8px 16px; }
       .fav { width: 32px; height: 32px; }
       .row-act { gap: 6px; }
@@ -529,6 +533,7 @@
           </div>
         </div>
         <div class="top-actions">
+        <button class="lang-btn" id="sndBtn" onclick="toggleSnd()" aria-label="Sound" style="padding:8px 12px">🔊</button>
         <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
         <a class="tg-mini" id="tgMini" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.4 2.9 10.6c-.9.4-.9 1.2-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8s.6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3-14.3c.3-1.2-.4-1.8-1.5-1.3ZM8.7 13.2l9.9-6.2c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4-1.9-4.8Z"/></svg>
@@ -750,7 +755,7 @@
         size: "—",
         version: "Latest",
         platform: "iOS / iPad",
-        downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/3.3.1/Picsart.ipa",
+        downloadUrl: "https://drive.usercontent.google.com/download?id=1o9hObsE7gkdvgAk9hPU_SwnKjUpL_Hih&export=download&confirm=t",
         videoUrl: "",
         posterUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/3.4.1/62EFE3D3-549B-4653-86CB-BA48C3F4DEE2.jpeg",
         description: "ئەپا PicsArt بۆ ئایفۆن و ئایپاد، بۆ ئێدیتکرنا وێنە و ڤیدیۆ، ب ئەفێکت و ستیکەر و ئامرازێن جۆراوجۆر."
@@ -1431,6 +1436,49 @@
       b.appendChild(sp);
       setTimeout(() => sp.remove(), 600);
     });
+
+    // ---------- Sounds (synthesized, no files) ----------
+    let sndOn = true, _ac = null;
+    try { sndOn = localStorage.getItem('zx_snd') !== '0'; } catch (e) {}
+    function _tone(freq, at, dur, vol, type) {
+      const o = _ac.createOscillator(), g = _ac.createGain();
+      o.type = type || 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(vol, at + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      o.connect(g); g.connect(_ac.destination);
+      o.start(at); o.stop(at + dur + 0.03);
+    }
+    function _ctx() {
+      _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (_ac.state === 'suspended') _ac.resume();
+      return _ac.currentTime;
+    }
+    function playGet() {
+      try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+      if (!sndOn) return;
+      try {
+        const t = _ctx();
+        _tone(659, t, .22, .16, 'triangle'); _tone(880, t + .08, .22, .16, 'triangle'); _tone(1319, t + .16, .34, .15, 'triangle');
+      } catch (e) {}
+    }
+    function playTick() {
+      if (!sndOn) return;
+      try { const t = _ctx(); _tone(920, t, .06, .05, 'sine'); } catch (e) {}
+    }
+    function updSndBtn() { const b = document.getElementById('sndBtn'); if (b) b.textContent = sndOn ? '\u{1F50A}' : '\u{1F507}'; }
+    function toggleSnd() {
+      sndOn = !sndOn;
+      try { localStorage.setItem('zx_snd', sndOn ? '1' : '0'); } catch (e) {}
+      updSndBtn();
+      if (sndOn) playTick();
+    }
+    document.addEventListener('click', e => {
+      const el = e.target.closest && e.target.closest('.btn-get-small, .btn-get-large, .promo-get, .btn-esign');
+      if (el) { playGet(); return; }
+      if (e.target.closest && e.target.closest('.tab, .cat-btn, .fav')) playTick();
+    }, true);
+    updSndBtn();
 
     initLang();
     renderTicker();
