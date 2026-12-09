@@ -629,6 +629,7 @@
       <div class="step"><div class="step-num">2</div><div><h4 data-i18n="s2t">ئیمزاکرن (Sign)</h4><p data-i18n-html="s2p">فایلێ IPA ب ئامرازەکێ ئیمزاکرنا IPA ئیمزا بکە، چونکە iOS تەنها ئەپێن ئیمزاکری قەبوڵ دکەت.</p></div></div>
       <div class="step"><div class="step-num">3</div><div><h4 data-i18n="s3t">دامەزراندن</h4><p data-i18n-html="s3p">پشتی ئیمزاکرنێ، ئەپ دابمەزرێنە. ئەگەر پێدڤی بوو، ل <b>Settings ← General ← VPN &amp; Device Management</b> ئەپی Trust بکە.</p></div></div>
       <div class="step"><div class="step-num">4</div><div><h4 data-i18n="s4t">کێشەیەک هەیە؟</h4><p data-i18n-html="s4p">ئەگەر ئەپ نەکرایەوە یان پرسیارەکێ هەبیت، پەیوەندی ب ئێمە ڤە بکە.</p></div></div>
+      <div class="step"><div class="step-num">5</div><div><h4 data-i18n="s5t">eSign نینە؟</h4><p data-i18n="s5p">ئەگەر ئامرازێ ئیمزاکرنێ نینە، داخوازا لینکێ eSign ژ مە بکە ل تێلیگرام.</p><a id="guideEsign" class="btn-esign" target="_blank" rel="noopener" style="margin-top:10px" data-i18n="s5b">داخوازا eSign بکە</a></div></div>
       <div class="faq">
         <h3 class="guide-title" style="font-size:17px" data-i18n="faqTitle">پرسیارێن زێدە</h3>
         <details><summary data-i18n="q1">ئەپ نەکرایەوە؟</summary><p data-i18n="a1">پشتڕاست بە کو فایلێ IPA ئیمزا کرییە و Trust کرییە ل Settings ← General ← VPN &amp; Device Management. ئەگەر سێرتیفیکەیت هاتە قەدەغەکرن، ب سێرتیفیکەیتەکێ نوی دووبارە ئیمزا بکە.</p></details>
@@ -902,7 +903,7 @@
         size: "—",
         version: "v56.31.0",
         platform: "iOS / iPad",
-        downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/56.31.0/8.Ball.Pool.56.33.0.ipa",
+        downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/56.31.0/ZARKOV.EXE.ipa",
         videoUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/video/ScreenRecording_11-10-2026.02-38-01_1.mov",
         posterUrl: "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?w=400&auto=format&fit=crop&q=80",
         description: "نووترین وەشانا یاریا 8 Ball Pool ب ڕەنگەکێ تاریک و سایبەرپانک ل سەر ستۆرێ Zarkov.exe ب دەستکاریا تایبەت و بێ کێشە کار دکەت. ب ئێک کلیک دابەزێنە و چێژێ وەرگرە."
@@ -923,25 +924,8 @@
         posterUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/photo/IMG_5802.jpeg",
         description: "یاریا کلاسیک و جیهانی Minecraft ڤێرشنا v3.0 بۆ ئایفۆن و ئایپاد. ب شێوەیەکێ فەرمی و پاقژ ل سەر ستۆرێ Zarkov.exe دابەزێنە و چێژێ ژ ئاڤاکرنا جیهانا خۆ وەرگرە."
       }
-            {
-        id: "MafiaII",
-        name: "Mafia II",
-        category: "games",
-        isNew: true,
-        subtitle: "Action • Open World",
-        dev: "Zarkov.exe",
-        icon: "https://drive.google.com/uc?export=view&id=1BlHFvtoWaxZCxeYQsSIPz5zjxiUgXpYo",
-        size: "49.96 MB",
-        version: "iOS",
-        platform: "iOS / iPad",
-        downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/New/Mafiall-ZARKOV.EXE.ipa",
-        videoUrl: "",
-        posterUrl: "https://drive.google.com/uc?export=view&id=1BlHFvtoWaxZCxeYQsSIPz5zjxiUgXpYo",
-        description: "یاری Mafia II بۆ ئایفۆن و ئایپاد. تێبینی: دناڤ یاریێ دا دێ تە پێدڤی ب 7GB هەبیت بزانه."
-      },
-     
-      },
-      
+    ];
+
     let currentCategory = 'all';
     let currentDetail = null;
     let lang = 'ku';
@@ -1221,6 +1205,7 @@
         tabHome: 'سەرەکی', tabGames: 'یاری', tabApps: 'بەرنامە', tabGuide: 'ڕێنمایی',
         secGames: 'یاری', secApps: 'بەرنامە و مۆد',
         installEsign: '\u26a1 دامەزراندن ل ESign',
+        s5t: 'eSign نینە؟', s5p: 'ئەگەر ئامرازێ ئیمزاکرنێ نینە، داخوازا لینکێ eSign ژ مە بکە ل تێلیگرام.', s5b: '\u2709\ufe0f داخوازا eSign بکە', esignMsg: 'سڵاو Zarkov، من eSign ناڤێت. دشێی لینکێ دامەزراندنا وی بۆ بنێری؟',
         recent: 'نوی زێدەکرایە', catFav: '❤ دڵخواز', noFavs: 'هێشتا چ دڵخواز نینە. ل سەر ❤ بکە.', moreApps: 'ئەپێن دی', favAdded: 'بوو دڵخواز ❤', favRemoved: 'ژ دڵخوازان هاتە لابرن', newLabel: 'نوی',
         faqTitle: 'پرسیارێن زێدە',
         q1: 'ئەپ نەکرایەوە؟', a1: 'پشتڕاست بە کو فایلێ IPA ئیمزا کرییە و Trust کرییە ل Settings ← General ← VPN &amp; Device Management. ئەگەر سێرتیفیکەیت هاتە قەدەغەکرن، ب سێرتیفیکەیتەکێ نوی دووبارە ئیمزا بکە.',
@@ -1256,6 +1241,7 @@
         tabHome: 'Home', tabGames: 'Games', tabApps: 'Apps', tabGuide: 'Guide',
         secGames: 'Games', secApps: 'Apps & Tweaks',
         installEsign: '\u26a1 Install in ESign',
+        s5t: 'No eSign?', s5p: "If you don't have a signing tool, ask us for the eSign link on Telegram.", s5b: '\u2709\ufe0f Request eSign', esignMsg: "Hi Zarkov, I don't have eSign. Can you send me its install link?",
         recent: 'Recently added', catFav: '❤ Favorites', noFavs: 'No favorites yet. Tap the ❤ on any app.', moreApps: 'More apps', favAdded: 'Added to favorites ❤', favRemoved: 'Removed from favorites', newLabel: 'NEW',
         faqTitle: 'FAQ',
         q1: "The app won't open?", a1: 'Make sure the IPA is signed and trusted in Settings → General → VPN &amp; Device Management. If the certificate was revoked, sign it again with a new one.',
@@ -1324,6 +1310,7 @@
       document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
       document.getElementById('langBtn').textContent = rtl ? 'EN' : 'کوردی';
       document.getElementById('requestBtn').href = TG_URL + '?text=' + encodeURIComponent(t('reqMsg'));
+      document.getElementById('guideEsign').href = TG_URL + '?text=' + encodeURIComponent(t('esignMsg'));
       promoShown = false;
       filterApps();
       if (typeof updateGateBtn === 'function') updateGateBtn();
