@@ -459,6 +459,21 @@
     .app-row-card .row-info h3 span:last-child { background: linear-gradient(90deg, #fff, #cfeee7); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .sec-head { text-shadow: 0 2px 18px rgba(0,255,204,.15); }
 
+    /* ===== Surprise Me + easter egg ===== */
+    .surprise-overlay { position: fixed; inset: 0; z-index: 550; display: flex; align-items: center; justify-content: center; background: rgba(2,2,6,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .surprise-overlay.show { opacity: 1; pointer-events: auto; }
+    .slot { width: 160px; height: 160px; border-radius: 38px; overflow: hidden; position: relative; border: 2px solid rgba(0,255,204,.4); box-shadow: 0 0 60px rgba(0,255,204,.25), 0 24px 60px rgba(0,0,0,.6); background: var(--surface-2); }
+    .slot-track { position: absolute; inset: 0; display: flex; flex-direction: column; }
+    .slot-track img { width: 160px; height: 160px; object-fit: cover; flex-shrink: 0; }
+    .slot-label { margin-top: 22px; font-size: 15px; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+    .slot-name { margin-top: 6px; font-size: 20px; font-weight: 800; direction: ltr; opacity: 0; transform: translateY(8px); transition: .35s; }
+    .slot-name.show { opacity: 1; transform: none; }
+    .btn-surprise { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #a78bfa, #f472b6); color: #1a0a24; border: 0; padding: 10px 20px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 6px 18px rgba(167,139,250,.3); }
+
+    .egg-toast { position: fixed; left: 50%; top: 18%; transform: translate(-50%, -14px); z-index: 601; background: linear-gradient(135deg, #00ffcc, #38bdf8); color: #04141a; font-weight: 800; font-size: 14px; padding: 12px 22px; border-radius: 999px; box-shadow: 0 14px 36px rgba(0,0,0,.5); opacity: 0; transition: .35s; white-space: nowrap; }
+    .egg-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .logo { cursor: pointer; }
+
     /* Join gate */
     .gate { position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(5,5,10,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); overflow-y: auto; }
     .gate[hidden] { display: none; }
@@ -560,6 +575,7 @@
       <p data-i18n="heroText">ل ڤێرە دشێی باشترین یاری و ئەپێن iOS و iPad ب ئاسانی بدۆزیتەوە. ئەپەکێ هەلبژێرە، GET بکە، و ئەگەر نزانی چاوا دامەزرێنی، دوگمەیا ڕێنمایی بکاربینە.</p>
       <div class="hero-chips" id="heroChips"></div>
       <div class="hero-actions">
+        <button class="btn-surprise" onclick="openSurprise()">🎰 <span data-i18n="surpriseBtn">دیاری نهێنی</span></button>
         <button class="btn-solid" onclick="openGuide()" data-i18n="heroBtn">📘 چۆن دابمەزرێنم؟</button>
         <a class="btn-soft" href="https://t.me/zarkov_exe3" target="_blank" rel="noopener">@zarkov_exe3</a>
       </div>
@@ -614,6 +630,14 @@
   </nav>
 
   <div class="toast" id="toast"></div>
+  <div class="egg-toast" id="eggToast"></div>
+  <div class="surprise-overlay" id="surpriseOverlay">
+    <div style="text-align:center">
+      <div class="slot"><div class="slot-track" id="slotTrack"></div></div>
+      <div class="slot-label" data-i18n="surpriseLabel">گەڕان بەدوای ئەپێک...</div>
+      <div class="slot-name" id="slotName"></div>
+    </div>
+  </div>
   <button class="to-top" id="toTop" aria-label="Top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
 
   <div class="detail-page" id="guidePage" aria-hidden="true">
@@ -728,6 +752,23 @@
         videoLabel: "فێرکاری دامەزراندن (Tutorial)",
         posterUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/record/IMG_5814.jpeg",
         description: "GTA 5 بۆ سیستەمی iOS، بە خۆڕایی و بێ ئینتەرنێت. سەیری فێرکارییەکە بکە بۆ دامەزراندن."
+      },
+      {
+        id: "mafia",
+        name: "Mafia",
+        category: "game",
+        isNew: true,
+        subtitle: "Open World Crime • Offline",
+        dev: "Zarkov.exe",
+        icon: "https://lh3.googleusercontent.com/d/1BlHFvtoWaxZCxeYQsSIPz5zjxiUgXpYo",
+        size: "52.4 MB",
+        version: "Latest",
+        note: "دناڤ یارییێ دا تو پێدڤی ب 7GB جهـ یێ بەتاڵ هەیە دا بشێی یارییێ بکەی، تەنانەت ئەگەر فایلێ دابەزاندنێ بچووکترە.",
+        platform: "iOS / iPad",
+        downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/New/Mafiall-ZARKOV.EXE.ipa",
+        videoUrl: "",
+        posterUrl: "https://lh3.googleusercontent.com/d/1BlHFvtoWaxZCxeYQsSIPz5zjxiUgXpYo",
+        description: "یاریا Mafia بۆ ئایفۆن و ئایپاد، جیهانەکێ فراوان یێ تاوان و لێدان. فایلێ IPA دابەزینە، ئیمزا بکە و دابمەزرێنە."
       },
       {
         id: "alight",
@@ -903,7 +944,7 @@
         size: "—",
         version: "v56.31.0",
         platform: "iOS / iPad",
-        downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/56.33.0/8.Ball.Pool.56.33.0.@zarkov.exe.ipa",
+        downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/56.31.0/ZARKOV.EXE.ipa",
         videoUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/video/ScreenRecording_11-10-2026.02-38-01_1.mov",
         posterUrl: "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?w=400&auto=format&fit=crop&q=80",
         description: "نووترین وەشانا یاریا 8 Ball Pool ب ڕەنگەکێ تاریک و سایبەرپانک ل سەر ستۆرێ Zarkov.exe ب دەستکاریا تایبەت و بێ کێشە کار دکەت. ب ئێک کلیک دابەزێنە و چێژێ وەرگرە."
@@ -1215,6 +1256,7 @@
         gateTitle: 'سەرەتا کەناڵێ مە جوین بکە',
         gateText: 'بۆ چوونە ناڤ ستۆرێ، کەناڵێ مە یێ تێلیگرامێ جوین بکە. پاشی بزڤڕە ڤێرە و دوگمەیا خوارێ بکە.',
         gateJoin: 'جوین کرنا کەناڵێ', gateEnter: 'جوینم کر، بچە ژوور', gateWait: 'جوین بکە دا چالاک ببیت',
+        surpriseBtn: 'دیاری نهێنی', surpriseLabel: 'گەڕان بەدوای ئەپێک...', surpriseGo: 'بیکەوە!', eggMsg: '\u2728 تۆ دۆزیتەوە! Zarkov.exe سڵاوت لێدەکات',
         reqTitle: 'داخوازا یارییەکێ بکە 🚀',
         reqText: 'یاریا تە دلخواز ل ستۆرێ نینە؟ ڕاستەوخۆ بۆ مە بنێرە!',
         reqBtn: 'داخواز بکە',
@@ -1251,6 +1293,7 @@
         gateTitle: 'Join our channel first',
         gateText: 'To enter the store, join our Telegram channel. Then come back here and tap the button below.',
         gateJoin: 'Join the channel', gateEnter: "I joined, let me in", gateWait: 'Join to unlock',
+        surpriseBtn: 'Surprise Me', surpriseLabel: 'Picking an app...', surpriseGo: 'Open it!', eggMsg: '\u2728 You found it! Zarkov.exe says hi',
         reqTitle: 'Request a game 🚀',
         reqText: "Can't find your favorite game in the store? Send it to us directly!",
         reqBtn: 'Request',
@@ -1272,6 +1315,7 @@
         description: 'GTA San Andreas for iPhone and iPad, free and works offline. Download the IPA file, sign it and install it. If you are not sure how, use the guide button on the home page.',
         note: "If Google Drive shows a warning saying it can't scan this file for viruses, that doesn't mean the file is a virus. Google simply can't scan it because of its size. Tap “Download anyway”."
       },
+      mafia: { description: 'Mafia for iPhone and iPad, an open world crime game. Download the IPA file, sign it and install it.', note: 'You need about 7GB of free space to play the game, even though the download file itself is smaller.' },
       alight: { description: 'Alight Motion v6.2.41 for iPhone and iPad, for video editing and creating animations and effects.' },
       picsart: { description: 'PicsArt for iPhone and iPad, for editing photos and videos with effects, stickers and many tools.' },
       poppy: { description: 'Poppy Playtime v2.2 horror game for iPhone and iPad. Download the IPA file, sign it and install it. The game is 1.33GB, so make sure you have enough free space.' },
@@ -1483,6 +1527,48 @@
       if (e.target.closest && e.target.closest('.tab, .cat-btn, .fav')) playTick();
     }, true);
     updSndBtn();
+
+    // ---------- Surprise Me (slot machine) ----------
+    function openSurprise() {
+      const ov = document.getElementById('surpriseOverlay');
+      const track = document.getElementById('slotTrack');
+      const nameEl = document.getElementById('slotName');
+      nameEl.classList.remove('show'); nameEl.textContent = '';
+      const pool = appsData.slice();
+      const reel = []; for (let i = 0; i < 18; i++) reel.push(pool[Math.floor(Math.random() * pool.length)]);
+      const winner = reel[reel.length - 1];
+      track.style.transition = 'none'; track.style.transform = 'translateY(0)';
+      track.innerHTML = reel.map(a => `<img src="${a.icon}" alt="">`).join('');
+      ov.classList.add('show');
+      playTick();
+      requestAnimationFrame(() => {
+        track.style.transition = 'transform 2.1s cubic-bezier(.12,.68,.18,1)';
+        track.style.transform = `translateY(-${(reel.length - 1) * 160}px)`;
+      });
+      setTimeout(() => {
+        nameEl.textContent = winner.name;
+        nameEl.classList.add('show');
+        playGet();
+        setTimeout(() => { ov.classList.remove('show'); openDetail(winner.id); }, 850);
+      }, 2200);
+    }
+    document.getElementById('surpriseOverlay').addEventListener('click', e => {
+      if (e.target.id === 'surpriseOverlay') e.currentTarget.classList.remove('show');
+    });
+
+    // ---------- Logo easter egg ----------
+    let _logoTaps = 0, _logoTimer = null;
+    document.querySelectorAll('.logo').forEach(l => l.addEventListener('click', () => {
+      _logoTaps++; clearTimeout(_logoTimer); _logoTimer = setTimeout(() => _logoTaps = 0, 1200);
+      if (_logoTaps >= 5) {
+        _logoTaps = 0;
+        const eg = document.getElementById('eggToast');
+        eg.textContent = t('eggMsg'); eg.classList.add('show');
+        confetti(window.innerWidth / 2, 160);
+        playGet();
+        setTimeout(() => eg.classList.remove('show'), 2200);
+      }
+    }));
 
     initLang();
     renderTicker();
