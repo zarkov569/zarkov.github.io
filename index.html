@@ -633,15 +633,6 @@
     #matrixCanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .16; pointer-events: none; z-index: 0; }
     .hero-card h2, .hero-card p, .hero-chips, .hero-actions { position: relative; z-index: 1; }
 
-    .actlog-wrap { max-width: 860px; margin: 16px auto 0; padding: 0 20px; }
-    .actlog { background: #06100b; border: 1px solid rgba(57,255,143,.25); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,.4); }
-    .actlog-head { font: 700 11px var(--mono); color: rgba(255,255,255,.4); padding: 9px 14px; border-bottom: 1px solid rgba(57,255,143,.15); letter-spacing: .4px; }
-    .actlog-body { height: 118px; overflow: hidden; padding: 8px 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
-    .actlog-body .row { font: 12px/1.5 var(--mono); color: #7fe9b8; opacity: 0; transform: translateY(6px); animation: logIn .35s forwards; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; text-align: left; }
-    .actlog-body .row b { color: var(--term); }
-    @keyframes logIn { to { opacity: 1; transform: none; } }
-    @media (max-width: 480px) { .actlog-body .row { font-size: 11px; } }
-
     .footer.footer { direction: ltr; font-family: var(--mono) !important; text-align: center; }
     .fcmd { color: var(--term); }
     .cur2 { display: inline-block; width: 7px; height: 12px; background: var(--term); margin-left: 3px; animation: blink .9s step-end infinite; vertical-align: -1px; }
@@ -755,10 +746,6 @@
   </div>
 
   <div class="ticker" id="ticker"></div>
-
-  <section class="actlog-wrap">
-    <div class="actlog" id="actLog"><div class="actlog-head">root@zarkov:~# tail -f access.log</div><div class="actlog-body" id="actLogBody"></div></div>
-  </section>
 
   <section class="featured" id="featured"></section>
 
@@ -1773,31 +1760,6 @@
       raf = requestAnimationFrame(draw);
     }
 
-    // ---------- Fake live activity log ----------
-    function initActivityLog() {
-      const body = document.getElementById('actLogBody');
-      if (!body) return;
-      const users = ['user_41', 'guest_07', 'ios_kid92', 'anon_314', 'zrk_fan', 'xX_pro_Xx', 'k_barzan', 'user_88'];
-      const verbs = { ku: 'دامەزراندنی', en: 'installed' };
-      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-      function line() {
-        if (!appsData.length) return;
-        const u = pick(users), a = pick(appsData);
-        const txt = lang === 'en' ? `[${stamp()}] <b>${u}</b> installed ${a.name}` : `[${stamp()}] <b>${u}</b> ${verbs.ku} ${a.name}`;
-        const row = document.createElement('div');
-        row.className = 'row';
-        row.innerHTML = txt;
-        body.appendChild(row);
-        while (body.children.length > 6) body.removeChild(body.firstChild);
-      }
-      function stamp() {
-        const d = new Date();
-        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0');
-      }
-      line(); line();
-      setInterval(line, 3200);
-    }
-
     // ---------- Footer typed command ----------
     function initFooterCmd() {
       const el = document.getElementById('footTxt');
@@ -1830,7 +1792,6 @@
     initLang();
     renderTicker();
     initMatrix();
-    initActivityLog();
     initFooterCmd();
     initGate();
     initTip();
