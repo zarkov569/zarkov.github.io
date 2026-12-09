@@ -12,7 +12,7 @@
   <title>Zarkov.exe Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #05050a; --surface: #0c111d; --surface-2: #121a2b; --line: #1b2438;
@@ -512,16 +512,159 @@
       .ticker-move { padding-left: 0; overflow-x: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    /* ================= TERMINAL / GLITCH SKIN ================= */
+    :root { --term: #39ff8f; --term-amber: #ffb347; --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; }
+
+    body { position: relative; }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 2000; pointer-events: none; opacity: .5;
+      background: repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0px, rgba(255,255,255,.035) 1px, transparent 1px, transparent 3px);
+      mix-blend-mode: overlay;
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 2001; pointer-events: none;
+      box-shadow: inset 0 0 160px rgba(0,0,0,.75), inset 0 0 50px rgba(0,0,0,.6);
+    }
+    @media (prefers-reduced-motion: reduce) { body::before { display: none; } }
+
+    .top-bar, .hero-card, .app-row-card, .request-card, .specs-bar, .desc-box, .hash-box, .step,
+    .gate-card, .faq details, .detail-nav, .tg-channel-btn, .promo, .surprise-overlay .slot {
+      font-family: var(--mono);
+    }
+    .brand h1, .brand h1 span, .logo, .pill, .tag, .cat-btn, .tab span, .sec-head span, .sec-label,
+    .btn-get-small, .btn-get-large, .btn-solid, .btn-surprise, .copy-btn, .fav, .lang-btn,
+    .row-info .meta, .spec-item, .hash-box code, .promo-kicker, .promo-get, .badge-new {
+      font-family: var(--mono) !important;
+    }
+
+    /* top scan bar -> terminal title bar */
+    .top-bar { border-bottom: 1px solid rgba(57,255,143,.25); }
+    .top-bar::after { background: linear-gradient(90deg, transparent, var(--term), var(--accent-2), transparent) !important; }
+    .brand h1::after { content: "_"; color: var(--term); animation: blink 1s step-end infinite; -webkit-text-fill-color: var(--term); margin-right: 2px; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .logo { border-radius: 8px !important; background: #06100b !important; color: var(--term) !important; border: 1px solid rgba(57,255,143,.5); box-shadow: 0 0 18px rgba(57,255,143,.35) !important; }
+    .logo::after { border-color: rgba(57,255,143,.4) !important; }
+
+    /* search prompt */
+    .search-box input { border-radius: 8px !important; border-color: rgba(57,255,143,.3) !important; background: #06100b !important; color: var(--term) !important; letter-spacing: .3px; }
+    .search-box input::placeholder { color: rgba(57,255,143,.55) !important; }
+    .search-box input:focus { border-color: var(--term) !important; box-shadow: 0 0 0 3px rgba(57,255,143,.15) !important; }
+    .search-box svg { stroke: rgba(57,255,143,.6) !important; }
+
+    /* category tabs -> bracketed terminal flags */
+    .cat-btn { border-radius: 6px !important; }
+    .cat-btn::before { content: "["; opacity: .55; margin-left: 2px; }
+    .cat-btn::after { content: "]"; opacity: .55; margin-right: 2px; }
+    .cat-btn.active { background: var(--term) !important; color: #031a0f !important; border-color: var(--term) !important; box-shadow: 0 0 16px rgba(57,255,143,.4) !important; }
+
+    /* hero card -> terminal window */
+    .hero-card { border-radius: 16px !important; background: #06100b !important; border: 1px solid rgba(57,255,143,.3) !important; }
+    .hero-card::after { background: conic-gradient(from var(--ang), rgba(57,255,143,.9), rgba(0,0,0,0) 30%, rgba(56,189,248,.6) 55%, rgba(0,0,0,0) 80%, rgba(57,255,143,.9)) !important; }
+    .hero-card::before { content: "\25cf  \25cf  \25cf   zarkov@store: ~/store"; position: absolute; top: 10px; left: 18px; font: 700 11px var(--mono); color: rgba(255,255,255,.35); letter-spacing: 1px; }
+    [dir="rtl"] .hero-card::before { left: auto; right: 18px; }
+    .hero-card { padding-top: 46px !important; }
+    .hero-card h2 { font-family: var(--mono) !important; background: none !important; -webkit-text-fill-color: var(--term) !important; color: var(--term) !important; text-shadow: 0 0 18px rgba(57,255,143,.45); }
+    .hero-card h2 bdi { -webkit-text-fill-color: var(--term) !important; }
+    .hero-chips span { font-family: var(--mono) !important; border-radius: 5px !important; color: var(--term) !important; border-color: rgba(57,255,143,.35) !important; background: rgba(57,255,143,.08) !important; }
+    .btn-solid, .btn-surprise { border-radius: 8px !important; }
+    .btn-solid { background: var(--term) !important; color: #031a0f !important; box-shadow: 0 6px 18px rgba(57,255,143,.3) !important; }
+    .btn-solid::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent) !important; }
+
+    /* app cards -> file/terminal windows */
+    .app-row-card { border-radius: 14px !important; background: #070c10 !important; }
+    .app-row-card::before { background: linear-gradient(145deg, rgba(57,255,143,.5), rgba(255,255,255,.03) 45%, rgba(56,189,248,.35)) !important; }
+    .app-row-card:hover::before { background: linear-gradient(145deg, rgba(57,255,143,.9), rgba(56,189,248,.2) 50%, rgba(255,179,71,.6)) !important; }
+    .icon-wrap .row-icon { border-radius: 8px !important; filter: saturate(1.05); }
+    .icon-wrap::before { border-radius: 10px !important; }
+    .row-info h3 span:last-child { -webkit-text-fill-color: #eafff3 !important; background: none !important; }
+    .badge-new { border-radius: 4px !important; background: rgba(57,255,143,.14) !important; color: var(--term) !important; border: 1px solid rgba(57,255,143,.4) !important; }
+    .btn-get-small { border-radius: 7px !important; background: #06100b !important; color: var(--term) !important; border: 1px solid rgba(57,255,143,.45) !important; }
+    .btn-get-small::before { content: "./"; opacity: .7; }
+    .btn-get-small:hover { box-shadow: 0 0 18px rgba(57,255,143,.5) !important; }
+
+    .sec-head span::before { background: linear-gradient(var(--term), var(--accent-2)) !important; }
+    .sec-head::before { content: "#  "; color: var(--term); opacity: .7; }
+
+    /* detail page -> file inspector */
+    .detail-icon { border-radius: 12px !important; box-shadow: 0 14px 40px rgba(0,0,0,.7), 0 0 40px rgba(57,255,143,.22) !important; }
+    .detail-title-box h2 { font-family: var(--mono) !important; }
+    .detail-title-box .dev::before { content: "dev://"; opacity: .55; }
+    .btn-get-large { border-radius: 9px !important; background: var(--term) !important; color: #031a0f !important; box-shadow: 0 6px 20px rgba(57,255,143,.35) !important; }
+    .btn-get-large::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent) !important; }
+    .specs-bar { border-radius: 12px !important; }
+    .spec-item span { color: var(--term) !important; }
+    .note-box { border-radius: 10px !important; }
+    .hash-box, .desc-box { border-radius: 10px !important; }
+    .hash-box::before { content: "sha256sum  "; opacity: .5; }
+    .copy-btn { border-radius: 6px !important; color: var(--term) !important; border-color: rgba(57,255,143,.4) !important; background: rgba(57,255,143,.08) !important; }
+    .copy-btn:hover { background: var(--term) !important; color: #031a0f !important; }
+    .tg-channel-btn { border-radius: 10px !important; color: var(--term) !important; }
+    .sticky-get { border-radius: 14px !important; }
+    .rel img { border-radius: 10px !important; }
+
+    /* tab bar -> terminal menu */
+    .tabbar { border-radius: 14px !important; background: rgba(6,16,11,.88) !important; border-color: rgba(57,255,143,.22) !important; }
+    .tab { color: #6fae8d; }
+    .tab.active { color: var(--term) !important; background: rgba(57,255,143,.12) !important; box-shadow: inset 0 0 0 1px rgba(57,255,143,.3) !important; }
+    .tab span::before { content: "/"; opacity: .5; }
+
+    /* gate + faq + misc rounding */
+    .gate-card, .faq details, .request-card, .promo, .related .rel img { border-radius: 14px !important; }
+    .gate-logo { border-radius: 10px !important; background: #06100b !important; color: var(--term) !important; border: 1px solid rgba(57,255,143,.5); }
+    .gate-join, .gate-enter { border-radius: 9px !important; }
+    .gate-enter { background: var(--term) !important; color: #031a0f !important; }
+    .fav.on { color: var(--term) !important; border-color: rgba(57,255,143,.5) !important; background: rgba(57,255,143,.12) !important; }
+
+    /* boot log splash */
+    .splash { gap: 6px; align-items: flex-start !important; justify-content: center; padding: 0 40px; }
+    .boot-log { font: 13px/1.9 var(--mono); color: var(--term); white-space: pre-wrap; max-width: 420px; }
+    .boot-log .ln { opacity: 0; animation: lnIn .18s forwards; }
+    .boot-log .ok { color: #7fe9b8; }
+    .boot-log .cur { display: inline-block; width: 8px; height: 14px; background: var(--term); margin-right: 2px; animation: blink .8s step-end infinite; vertical-align: -2px; }
+    @keyframes lnIn { to { opacity: 1; } }
+
+    /* subtle glitch flicker on brand once */
+    .brand h1 { animation: flick 2.6s steps(1) 1; }
+    @keyframes flick { 0% { opacity: 1; } 3% { opacity: .2; } 6% { opacity: 1; } 7% { opacity: .3; } 8% { opacity: 1; } 40% { opacity: 1; } 41% { opacity: .4; } 42% { opacity: 1; } 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .brand h1 { animation: none; } }
   </style>
 </head>
 <body>
 
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="splash" id="splash" aria-hidden="true">
-    <div class="logo-big">Z</div>
-    <p>Zarkov<span>.exe</span> Store</p>
+    <div class="boot-log" id="bootLog"></div>
   </div>
-  <script>try{if(sessionStorage.getItem('zx_splash')){document.getElementById('splash').style.display='none'}else{sessionStorage.setItem('zx_splash','1')}}catch(e){}</script>
+  <script>
+  (function(){
+    var seen = false;
+    try { seen = !!sessionStorage.getItem('zx_splash'); sessionStorage.setItem('zx_splash','1'); } catch(e){}
+    var splash = document.getElementById('splash');
+    if (seen) { splash.style.display = 'none'; return; }
+    var lines = [
+      ['root@zarkov:~$ boot store.sh', ''],
+      ['mounting /apps ... ', 'ok'],
+      ['loading catalog (16 entries) ... ', 'ok'],
+      ['verifying signatures ... ', 'ok'],
+      ['starting Zarkov.exe Store', '']
+    ];
+    var log = document.getElementById('bootLog');
+    var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { splash.style.display = 'none'; return; }
+    var i = 0;
+    function next(){
+      if (i >= lines.length) { setTimeout(function(){ splash.style.animationPlayState='running'; }, 250); return; }
+      var row = document.createElement('div');
+      row.className = 'ln';
+      row.innerHTML = lines[i][0] + (lines[i][1] ? '<span class="ok">[' + lines[i][1] + ']</span>' : '<span class="cur"></span>');
+      log.appendChild(row);
+      i++;
+      setTimeout(next, 260);
+    }
+    next();
+  })();
+  </script>
 
   <div class="gate" id="gate" hidden>
     <div class="gate-card">
@@ -558,7 +701,7 @@
       </div>
       <div class="search-box">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="searchInput" placeholder="ل ناڤێ یارییەکێ بگەڕە..." data-i18n-ph="ph" oninput="filterApps()" aria-label="Search">
+        <input type="search" id="searchInput" placeholder="&gt; search_app" data-i18n-ph="ph" oninput="filterApps()" aria-label="Search">
       </div>
       <div class="categories">
         <button class="cat-btn active" onclick="filterCategory('all', this)" data-i18n="catAll">هەمی (All)</button>
@@ -1237,7 +1380,7 @@
     const I18N = {
       ku: {
         brandSub: 'یاری و بەرنامەی تایبەت بۆ iOS / iPad',
-        ph: 'ل ناڤێ یارییەکێ بگەڕە...',
+        ph: '> search_app',
         catAll: 'هەمی (All)', catGame: 'یاری (Games)', catTweak: 'بەرنامە/مۆد (Tweaks)',
         heroTitle: 'بخێر بێی بۆ <bdi>Zarkov.exe Store</bdi> 👋',
         heroText: 'ل ڤێرە دشێی باشترین یاری و ئەپێن iOS و iPad ب ئاسانی بدۆزیتەوە. ئەپەکێ هەلبژێرە، GET بکە، و ئەگەر نزانی چاوا دامەزرێنی، دوگمەیا ڕێنمایی بکاربینە.',
@@ -1274,7 +1417,7 @@
       },
       en: {
         brandSub: 'Exclusive games & apps for iOS / iPad',
-        ph: 'Search for a game...',
+        ph: '> search_app', 
         catAll: 'All', catGame: 'Games', catTweak: 'Apps / Tweaks',
         heroTitle: 'Welcome to <bdi>Zarkov.exe Store</bdi> 👋',
         heroText: "Find the best iOS and iPad games and apps here, easily. Pick an app, tap GET, and if you're not sure how to install it, use the guide button.",
