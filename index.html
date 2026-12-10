@@ -640,6 +640,18 @@
     .granted { position: fixed; z-index: 700; font: 800 13px var(--mono); color: var(--term); text-shadow: 0 0 12px rgba(57,255,143,.7); pointer-events: none; opacity: 0; letter-spacing: .5px; }
     .granted.go { animation: grantUp 1s ease-out forwards; }
     @keyframes grantUp { 0% { opacity: 0; transform: translate(-50%, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -34px); } }
+
+    /* ===== custom Z-chip glyph ===== */
+    .zglyph { width: 68%; height: 68%; overflow: visible; }
+    .zg-chip { fill: none; stroke: rgba(57,255,143,.5); stroke-width: 2; }
+    .zg-ring { fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-dasharray: 10 9; opacity: .55; transform-origin: 32px 32px; animation: zgSpin 7s linear infinite; }
+    .zg-bolt { fill: none; stroke: var(--term); stroke-width: 7; stroke-linecap: square; stroke-linejoin: miter; filter: drop-shadow(0 0 5px rgba(57,255,143,.75)); }
+    .zg-dot { fill: var(--accent-2); transform-origin: 32px 32px; animation: zgSpin 7s linear infinite; filter: drop-shadow(0 0 4px rgba(56,189,248,.9)); }
+    @keyframes zgSpin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .zg-ring, .zg-dot { animation: none; } }
+
+    /* ===== cursor particle trail (fine pointers only) ===== */
+    #cursorFx { position: fixed; inset: 0; z-index: 900; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -680,7 +692,12 @@
 
   <div class="gate" id="gate" hidden>
     <div class="gate-card">
-      <div class="gate-logo">Z</div>
+      <div class="gate-logo"><svg class="zglyph" viewBox="0 0 64 64" aria-hidden="true">
+            <polygon class="zg-chip" points="16,4 48,4 60,16 60,48 48,60 16,60 4,48 4,16"/>
+            <circle class="zg-ring" cx="32" cy="32" r="27"/>
+            <path class="zg-bolt" d="M16 20 H46 L24 44 H46" />
+            <circle class="zg-dot" cx="32" cy="4" r="2.6"/>
+          </svg></div>
       <h2 data-i18n="gateTitle">سەرەتا کەناڵێ مە جوین بکە</h2>
       <p data-i18n="gateText">بۆ چوونە ناڤ ستۆرێ، کەناڵێ مە یێ تێلیگرامێ جوین بکە. پاشی بزڤڕە ڤێرە و دوگمەیا خوارێ بکە.</p>
       <a class="gate-join" id="gateJoin" target="_blank" rel="noopener">
@@ -696,7 +713,12 @@
     <div class="wrap">
       <div class="store-title">
         <div class="brand">
-          <div class="logo">Z</div>
+          <div class="logo"><svg class="zglyph" viewBox="0 0 64 64" aria-hidden="true">
+            <polygon class="zg-chip" points="16,4 48,4 60,16 60,48 48,60 16,60 4,48 4,16"/>
+            <circle class="zg-ring" cx="32" cy="32" r="27"/>
+            <path class="zg-bolt" d="M16 20 H46 L24 44 H46" />
+            <circle class="zg-dot" cx="32" cy="4" r="2.6"/>
+          </svg></div>
           <div>
             <h1>Zarkov<span>.exe</span> Store</h1>
             <small data-i18n="brandSub">یاری و بەرنامەی تایبەت بۆ iOS / iPad</small>
@@ -1789,13 +1811,53 @@
       if (b) flashGranted(e.clientX, e.clientY);
     }, true);
 
+    // ---------- Cursor particle trail (desktop, fine pointer only) ----------
+    function initCursorFx() {
+      if (!window.matchMedia || !matchMedia('(any-pointer: fine)').matches) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cv = document.getElementById('cursorFx');
+      const ctx = cv.getContext('2d');
+      let particles = [], raf;
+      function size() { cv.width = innerWidth; cv.height = innerHeight; }
+      size(); window.addEventListener('resize', size, { passive: true });
+      let last = 0;
+      window.addEventListener('pointermove', e => {
+        const now = performance.now();
+        if (now - last < 24) return;
+        last = now;
+        for (let i = 0; i < 2; i++) {
+          particles.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * .6, vy: -Math.random() * .6 - .2, life: 1, r: 1.5 + Math.random() * 1.8 });
+        }
+        if (particles.length > 140) particles.splice(0, particles.length - 140);
+      }, { passive: true });
+      function tick() {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life -= 0.022; });
+        particles = particles.filter(p => p.life > 0);
+        particles.forEach(p => {
+          ctx.globalAlpha = Math.max(0, p.life) * .85;
+          ctx.fillStyle = '#39ff8f';
+          ctx.shadowColor = '#39ff8f'; ctx.shadowBlur = 6;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+        raf = requestAnimationFrame(tick);
+      }
+      raf = requestAnimationFrame(tick);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(tick);
+      });
+    }
+
     initLang();
     renderTicker();
     initMatrix();
     initFooterCmd();
+    initCursorFx();
     initGate();
     initTip();
     if (location.hash.length > 1) openDetail(decodeURIComponent(location.hash.slice(1)));
   </script>
+<canvas id="cursorFx" aria-hidden="true"></canvas>
 </body>
 </html>
