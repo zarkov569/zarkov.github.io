@@ -652,6 +652,24 @@
 
     /* ===== cursor particle trail (fine pointers only) ===== */
     #cursorFx { position: fixed; inset: 0; z-index: 900; pointer-events: none; }
+
+    /* ===== hidden CLI easter egg ===== */
+    .term-overlay { position: fixed; inset: 0; z-index: 950; background: rgba(2,4,3,.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .term-overlay[hidden] { display: none; }
+    .term-box { width: 100%; max-width: 560px; height: min(70vh, 520px); background: #050a07; border: 1px solid rgba(57,255,143,.35); border-radius: 14px; box-shadow: 0 0 0 1px rgba(57,255,143,.08), 0 30px 80px rgba(0,0,0,.7), 0 0 60px rgba(57,255,143,.12); display: flex; flex-direction: column; overflow: hidden; font-family: var(--mono); }
+    .term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(57,255,143,.18); direction: ltr; }
+    .term-bar span { width: 10px; height: 10px; border-radius: 50%; background: #3a4350; }
+    .term-bar span:nth-child(1) { background: #ff5f57; } .term-bar span:nth-child(2) { background: #febc2e; } .term-bar span:nth-child(3) { background: #28c840; }
+    .term-bar b { margin-left: 10px; font-size: 11px; color: rgba(255,255,255,.4); font-weight: 600; }
+    .term-bar i { margin-left: auto; cursor: pointer; color: rgba(255,255,255,.45); font-style: normal; font-size: 15px; padding: 2px 6px; }
+    .term-bar i:hover { color: #fff; }
+    .term-out { flex: 1; overflow-y: auto; padding: 12px 14px; font-size: 12.5px; line-height: 1.85; color: #7fe9b8; direction: ltr; text-align: left; }
+    .term-out div { white-space: pre-wrap; word-break: break-word; }
+    .term-out .cmdline { color: #fff; } .term-out .cmdline::before { content: "> "; color: var(--term); }
+    .term-out .err { color: #ff7d7d; } .term-out .ok2 { color: var(--term); }
+    .term-in { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid rgba(57,255,143,.18); direction: ltr; }
+    .term-in span { color: var(--term); font-weight: 700; }
+    .term-in input { flex: 1; background: none; border: 0; outline: none; color: #eafff3; font: 13px var(--mono); caret-color: var(--term); }
   </style>
 </head>
 <body>
@@ -726,6 +744,7 @@
         </div>
         <div class="top-actions">
         <button class="lang-btn" id="sndBtn" onclick="toggleSnd()" aria-label="Sound" style="padding:8px 12px">🔊</button>
+        <button class="lang-btn" id="termBtn" onclick="openTerm()" aria-label="Terminal" style="padding:8px 12px;font-family:var(--mono)">&gt;_</button>
         <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
         <a class="tg-mini" id="tgMini" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.4 2.9 10.6c-.9.4-.9 1.2-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8s.6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3-14.3c.3-1.2-.4-1.8-1.5-1.3ZM8.7 13.2l9.9-6.2c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4-1.9-4.8Z"/></svg>
@@ -1849,6 +1868,125 @@
       });
     }
 
+    // ---------- Hidden CLI easter egg ----------
+    var termHistory = [], termHistIdx = -1;
+    function termPrint(html, cls) {
+      const o = document.getElementById('termOut');
+      const d = document.createElement('div');
+      if (cls) d.className = cls;
+      d.innerHTML = html;
+      o.appendChild(d);
+      o.scrollTop = o.scrollHeight;
+    }
+    function openTerm() {
+      const ov = document.getElementById('termOverlay');
+      ov.hidden = false;
+      if (!ov.dataset.booted) {
+        ov.dataset.booted = '1';
+        termPrint('Zarkov.exe Store CLI v2.0 — type <b>help</b> to begin.', 'ok2');
+      }
+      setTimeout(() => document.getElementById('termInput').focus(), 30);
+      playTick();
+    }
+    function closeTerm() { document.getElementById('termOverlay').hidden = true; }
+    function runTerm(raw) {
+      const line = raw.trim();
+      termPrint(line.replace(/</g, '&lt;'), 'cmdline');
+      if (!line) return;
+      termHistory.push(line); termHistIdx = termHistory.length;
+      const [cmd, ...rest] = line.split(' ');
+      const arg = rest.join(' ').trim().toLowerCase();
+      switch (cmd.toLowerCase()) {
+        case 'help':
+          termPrint('Commands: help, ls, open &lt;app&gt;, search &lt;text&gt;, theme &lt;green|amber|pink|blue&gt;, matrix, whoami, fortune, clear, sudo, exit');
+          break;
+        case 'ls':
+          termPrint(appsData.map(a => a.id).join('  '));
+          break;
+        case 'whoami':
+          termPrint('you are a legend browsing Zarkov.exe at 3am. respect.', 'ok2');
+          break;
+        case 'fortune':
+          termPrint(pickFortune(), 'ok2');
+          break;
+        case 'matrix':
+          termPrint('engaging full matrix mode for 4s...', 'ok2');
+          fullMatrixBurst();
+          break;
+        case 'clear':
+          document.getElementById('termOut').innerHTML = '';
+          break;
+        case 'sudo':
+          termPrint('nice try 😂 this incident will be reported to Zarkov himself.', 'err');
+          break;
+        case 'theme':
+          if (['green', 'amber', 'pink', 'blue'].includes(arg)) {
+            const map = { green: '#39ff8f', amber: '#ffb347', pink: '#ff5fa2', blue: '#38bdf8' };
+            document.documentElement.style.setProperty('--term', map[arg]);
+            termPrint('theme switched to ' + arg + '.', 'ok2');
+          } else termPrint('usage: theme green|amber|pink|blue', 'err');
+          break;
+        case 'open': {
+          if (!arg) { termPrint('usage: open &lt;app name or id&gt;', 'err'); break; }
+          const found = appsData.find(a => a.id === arg || a.name.toLowerCase().includes(arg));
+          if (found) { termPrint('opening ' + found.name + ' ...', 'ok2'); setTimeout(() => { closeTerm(); openDetail(found.id); }, 400); }
+          else termPrint('no app matches "' + arg + '"', 'err');
+          break;
+        }
+        case 'search': {
+          const hits = appsData.filter(a => a.name.toLowerCase().includes(arg));
+          termPrint(hits.length ? hits.map(a => a.name).join(', ') : 'no results.');
+          break;
+        }
+        case 'zarkov':
+          termPrint('👋 you found me. this store is built for people who read error messages. stay curious.', 'ok2');
+          break;
+        case 'exit': case 'close': case 'quit':
+          closeTerm();
+          break;
+        default:
+          termPrint('command not found: ' + cmd + ' (try "help")', 'err');
+      }
+    }
+    function pickFortune() {
+      const f = ["Disk space: always almost full.", "A wild update appears. Use ESign.", "Today's luck: 200 ping.", "Your next download will be legendary.", "Trust the process. Trust nobody else."];
+      return f[Math.floor(Math.random() * f.length)];
+    }
+    function fullMatrixBurst() {
+      const cv = document.createElement('canvas');
+      cv.style.cssText = 'position:fixed;inset:0;z-index:940;pointer-events:none';
+      document.body.appendChild(cv);
+      cv.width = innerWidth; cv.height = innerHeight;
+      const ctx = cv.getContext('2d');
+      const cols = Math.floor(cv.width / 16);
+      const drops = new Array(cols).fill(0).map(() => Math.random() * -40);
+      const chars = 'ｱｲｳｴｵ01234567890ABCDEFZARKOV'.split('');
+      let t0 = performance.now(), raf;
+      (function go(t) {
+        ctx.fillStyle = 'rgba(2,6,4,0.16)'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = '#39ff8f'; ctx.font = '14px monospace';
+        for (let i = 0; i < cols; i++) {
+          ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 16, drops[i] * 16);
+          if (drops[i] * 16 > cv.height && Math.random() > .975) drops[i] = 0;
+          drops[i]++;
+        }
+        if (t - t0 < 4000) raf = requestAnimationFrame(go); else cv.remove();
+      })(t0);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const inp = document.getElementById('termInput');
+      if (inp) inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { runTerm(inp.value); inp.value = ''; termHistIdx = termHistory.length; }
+        else if (e.key === 'ArrowUp') { if (termHistIdx > 0) { termHistIdx--; inp.value = termHistory[termHistIdx] || ''; } e.preventDefault(); }
+        else if (e.key === 'ArrowDown') { if (termHistIdx < termHistory.length) { termHistIdx++; inp.value = termHistory[termHistIdx] || ''; } e.preventDefault(); }
+      });
+      document.getElementById('termOverlay').addEventListener('click', e => { if (e.target.id === 'termOverlay') closeTerm(); });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === '`' && !e.target.closest('input,textarea')) { e.preventDefault(); const ov = document.getElementById('termOverlay'); ov.hidden ? openTerm() : closeTerm(); }
+      if (e.key === 'Escape') closeTerm();
+    });
+
     initLang();
     renderTicker();
     initMatrix();
@@ -1859,5 +1997,13 @@
     if (location.hash.length > 1) openDetail(decodeURIComponent(location.hash.slice(1)));
   </script>
 <canvas id="cursorFx" aria-hidden="true"></canvas>
+
+  <div class="term-overlay" id="termOverlay" hidden>
+    <div class="term-box">
+      <div class="term-bar"><span></span><span></span><span></span><b>zarkov@store:~</b><i onclick="closeTerm()">✕</i></div>
+      <div class="term-out" id="termOut"></div>
+      <div class="term-in"><span>&gt;</span><input id="termInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminal input"></div>
+    </div>
+  </div>
 </body>
 </html>
