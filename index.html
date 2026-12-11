@@ -678,6 +678,86 @@
     .top-bar.scrolled .logo { width: 38px !important; height: 38px !important; }
     .gate-logo { width: 104px !important; height: 104px !important; }
     .logo::after { display: none !important; }
+
+    /* ================= V7 PREMIUM POLISH ================= */
+    :root { --wolf-red: #ff3b5c; --wolf-cyan: #38d8ff; }
+    ::selection { background: rgba(57,255,143,.3); color: #fff; }
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(var(--term), var(--accent-2)); border-radius: 8px; }
+    ::-webkit-scrollbar-track { background: #05050a; }
+
+    .aurora i:nth-child(3) { background: radial-gradient(circle, rgba(255,59,92,.13), transparent 65%) !important; }
+    .zimg { filter: drop-shadow(0 0 8px rgba(255,59,92,.55)) drop-shadow(0 0 14px rgba(56,216,255,.35)); transition: transform .3s; }
+    .logo:hover .zimg { transform: scale(1.08) rotate(-3deg); }
+    .gate-logo .zimg { animation: floaty 4s ease-in-out infinite; }
+
+    /* top bar */
+    .top-bar { background: rgba(5,5,10,.7) !important; }
+    .brand h1 { letter-spacing: .3px; }
+    .tg-mini, .lang-btn { border-radius: 10px !important; background: rgba(255,255,255,.04) !important; backdrop-filter: blur(8px); }
+    .lang-btn:hover, .tg-mini:hover { box-shadow: 0 0 18px rgba(57,255,143,.25); }
+
+    /* hero with wolf mascot */
+    .hero-card { box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 60px rgba(57,255,143,.07) !important; }
+    .hero-mascot { position: absolute !important; top: 42px; inset-inline-end: 14px; width: 112px; height: 112px; z-index: 1; pointer-events: none;
+      filter: drop-shadow(0 0 14px rgba(255,59,92,.55)) drop-shadow(0 0 22px rgba(56,216,255,.35)); animation: floaty 4.5s ease-in-out infinite; }
+    .hero-card h2, .hero-card > p { padding-inline-end: 112px; }
+    .hero-card h2 { font-size: 23px !important; }
+    .hero-actions { gap: 10px !important; }
+    .btn-solid, .btn-surprise, .btn-soft { transition: transform .2s, box-shadow .2s; }
+    .btn-solid:hover, .btn-surprise:hover, .btn-soft:hover { transform: translateY(-2px); }
+    .btn-soft { border-radius: 8px !important; }
+
+    /* promo carousel */
+    .promo { box-shadow: 0 18px 44px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18) !important; }
+    .promo-track { padding: 4px 0 6px; }
+    .promo-icon { border-radius: 24px !important; }
+    .promo-dots i.on { background: var(--term) !important; box-shadow: 0 0 10px rgba(57,255,143,.6); }
+
+    /* section headings */
+    .sec-head { font-size: 20px !important; margin-top: 22px !important; }
+    .sec-head em { background: rgba(57,255,143,.1) !important; border-color: rgba(57,255,143,.3) !important; color: var(--term) !important; }
+
+    /* app cards */
+    .apps-grid { gap: 16px !important; }
+    .app-row-card { background: linear-gradient(155deg, rgba(18,26,44,.9), rgba(7,12,16,.95)) !important; box-shadow: 0 10px 30px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06) !important; }
+    .app-row-card.in:hover { box-shadow: 0 20px 46px rgba(0,0,0,.6), 0 0 40px rgba(57,255,143,.14) !important; }
+    .icon-wrap::before { opacity: .75 !important; filter: blur(18px) saturate(1.9) !important; }
+    .icon-wrap .row-icon { border-radius: 16px !important; box-shadow: 0 8px 20px rgba(0,0,0,.55); }
+    .row-info h3 { font-size: 17px !important; letter-spacing: .2px; }
+    .row-info p { color: #8a9ab5 !important; }
+    .btn-get-small { background: linear-gradient(135deg, rgba(57,255,143,.2), rgba(56,216,255,.14)) !important; font-weight: 800; }
+    .btn-get-small:hover { background: var(--term) !important; color: #031a0f !important; }
+    .fav { background: rgba(255,255,255,.04); }
+
+    /* recently added rail */
+    .rail .rel img { box-shadow: 0 10px 24px rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.12); }
+    .rail .rel:hover img { transform: translateY(-4px) scale(1.04); }
+    .rail .rel img { transition: transform .25s; }
+
+    /* request + footer */
+    .request-card { background: linear-gradient(135deg, #0b1a24, #0a0f1c) !important; border-color: rgba(57,255,143,.22) !important; box-shadow: 0 16px 44px rgba(0,0,0,.45); }
+    .btn-request { border-radius: 10px !important; }
+
+    /* tab bar */
+    .tabbar { box-shadow: 0 18px 50px rgba(0,0,0,.7), 0 0 0 1px rgba(57,255,143,.1), 0 0 30px rgba(57,255,143,.07) !important; }
+    .tab.active svg { filter: drop-shadow(0 0 6px rgba(57,255,143,.8)); }
+
+    /* detail page */
+    .detail-hero .glow { opacity: .6 !important; }
+    .detail-icon { box-shadow: 0 18px 46px rgba(0,0,0,.75), 0 0 60px rgba(57,255,143,.2) !important; }
+    .specs-bar { box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .spec-item span { text-shadow: 0 0 12px rgba(57,255,143,.4); }
+    .video-box, .shots img { box-shadow: 0 14px 36px rgba(0,0,0,.5); }
+    .sticky-get { box-shadow: 0 16px 44px rgba(0,0,0,.7), 0 0 0 1px rgba(57,255,143,.12) !important; }
+    .btn-esign { border-radius: 9px !important; }
+
+    @media (max-width: 480px) {
+      .hero-mascot { width: 92px; height: 92px; top: 44px; }
+      .hero-card h2, .hero-card > p { padding-inline-end: 92px; }
+      .hero-card h2 { font-size: 20px !important; }
+    }
   </style>
 </head>
 <body>
@@ -766,6 +846,7 @@
   <section class="hero">
     <div class="hero-card">
       <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+      <img class="hero-mascot" id="heroMascot" alt="" aria-hidden="true">
       <h2 data-i18n-html="heroTitle">بخێر بێی بۆ <bdi>Zarkov.exe Store</bdi> 👋</h2>
       <p data-i18n="heroText">ل ڤێرە دشێی باشترین یاری و ئەپێن iOS و iPad ب ئاسانی بدۆزیتەوە. ئەپەکێ هەلبژێرە، GET بکە، و ئەگەر نزانی چاوا دامەزرێنی، دوگمەیا ڕێنمایی بکاربینە.</p>
       <div class="hero-chips" id="heroChips"></div>
@@ -2002,6 +2083,7 @@
       if (e.key === 'Escape') closeTerm();
     });
 
+    (function(){ var z=document.querySelector('.zimg'), m=document.getElementById('heroMascot'); if(z&&m) m.src=z.src; })();
     appsData.push({
       id: "mytv",
       name: "MyTV+",
