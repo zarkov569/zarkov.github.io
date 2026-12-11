@@ -687,7 +687,7 @@
     var lines = [
       ['root@zarkov:~$ boot store.sh', ''],
       ['mounting /apps ... ', 'ok'],
-      ['loading catalog (16 entries) ... ', 'ok'],
+      ['loading catalog (19 entries) ... ', 'ok'],
       ['verifying signatures ... ', 'ok'],
       ['starting Zarkov.exe Store', '']
     ];
@@ -1679,7 +1679,7 @@
     }
     function renderTicker() {
       const box = document.getElementById('ticker');
-      const order = ['picsart', 'alight', 'poppy', 'bully', 'pubg', 'icinema', 'youtube', 'gta5', 'sanandreas'];
+      const order = ['mytv', 'picsart', 'alight', 'poppy', 'bully', 'pubg', 'icinema', 'youtube', 'gta5', 'sanandreas'];
       const items = order.map(id => appsData.find(a => a.id === id)).filter(Boolean);
       if (!items.length) { box.innerHTML = ''; return; }
       box.innerHTML = `<div class="rail"><div class="rail-head">${t('recent')}</div><div class="related">${items.map((a, i) => `<div class="rel" onclick="openDetail('${a.id}')">${i < 3 ? '<em class="nw" style="font-style:normal">' + t('newLabel') + '</em>' : ''}<img src="${a.icon}" alt="${a.name}" loading="lazy"><span>${a.name}</span></div>`).join('')}</div></div>`;
@@ -2004,6 +2004,23 @@
       if (e.key === 'Escape') closeTerm();
     });
 
+    appsData.push({
+      id: "mytv",
+      name: "MyTV+",
+      category: "tweak",
+      isNew: true,
+      subtitle: "Live TV & Sports",
+      dev: "Zarkov.exe",
+      icon: "https://lh3.googleusercontent.com/d/1fCQRdBrf7PGJV9w-Lz-x2SK6oxQh8GZY",
+      size: "12.19 MB",
+      version: "Latest",
+      platform: "iOS / iPad",
+      downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/sport/Mytv+zarkov.exe3.ipa",
+      videoUrl: "",
+      posterUrl: "https://lh3.googleusercontent.com/d/1fCQRdBrf7PGJV9w-Lz-x2SK6oxQh8GZY",
+      description: "ئەپا MyTV+ بۆ ئایفۆن و ئایپاد، بۆ سەیرکرنا کەناڵێن تەلەڤزیۆنێ و وەرزشێ. فایلێ IPA دابەزینە، ئیمزا بکە و دابمەزرێنە."
+    });
+    EN.mytv = { description: 'MyTV+ for iPhone and iPad, for watching TV channels and sports. Download the IPA file, sign it and install it.' };
     initLang();
     renderTicker();
     initMatrix();
