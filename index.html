@@ -758,6 +758,52 @@
       .hero-card h2, .hero-card > p { padding-inline-end: 92px; }
       .hero-card h2 { font-size: 20px !important; }
     }
+
+    /* ================= APP STORE STYLE DETAIL PAGE ================= */
+    #detailPage .detail-nav { position: sticky; top: 0; height: 0; padding: 0; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible; }
+    #detailPage .back-btn { position: absolute; top: calc(12px + env(safe-area-inset-top)); inset-inline-start: 16px; background: rgba(5,5,10,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: rgba(255,255,255,.18); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+    .as-hero { position: relative; height: 270px; overflow: hidden; background: #05050a; }
+    .as-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,5,10,.35), transparent 35%, var(--bg) 98%); }
+    .as-banner { position: absolute; inset: -30px; background-size: cover; background-position: center; filter: blur(24px) saturate(1.7) brightness(.8); transform: scale(1.15); animation: kenburns 14s ease-in-out infinite alternate; }
+    .as-banner.real { inset: 0; filter: saturate(1.15); transform: none; }
+    @keyframes kenburns { to { transform: scale(1.3) translateX(-2%); } }
+    .as-bigicon { position: absolute; z-index: 1; top: 54px; inset-inline-end: 8%; width: 170px; height: 170px; border-radius: 38px; object-fit: cover; opacity: .28; transform: rotate(10deg); filter: blur(1px); }
+    .as-share { position: absolute; z-index: 2; top: calc(12px + env(safe-area-inset-top)); inset-inline-end: 16px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--accent-2); background: rgba(5,5,10,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+    .as-main { position: relative; z-index: 3; display: flex; align-items: flex-end; gap: 18px; max-width: 860px; margin: -64px auto 0; padding: 0 20px; }
+    .as-icon { width: 132px; height: 132px; flex-shrink: 0; border-radius: 30px; object-fit: cover; background: var(--surface-2); border: 1px solid rgba(255,255,255,.2); box-shadow: 0 18px 46px rgba(0,0,0,.75), 0 0 60px rgba(57,255,143,.2); }
+    .as-titlebox { min-width: 0; flex: 1; padding-bottom: 4px; }
+    .as-titlebox h2 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; direction: ltr; font-size: 25px; font-weight: 800; line-height: 1.15; }
+    [dir="rtl"] .as-titlebox h2 { justify-content: flex-end; }
+    .as-sub { direction: ltr; font-size: 14px; color: #8fa0bb; margin: 4px 0 12px; }
+    [dir="rtl"] .as-sub { text-align: right; }
+    .as-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .as-iap { font-size: 10.5px; line-height: 1.5; color: #7b8aa3; max-width: 90px; font-family: var(--mono); }
+    .as-body { max-width: 860px !important; }
+    .as-info { display: flex; overflow-x: auto; margin: 22px 0 20px; border-block: 1px solid var(--line); scrollbar-width: none; }
+    .as-info::-webkit-scrollbar { display: none; }
+    .as-cell { flex: 1 0 112px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; text-align: center; border-inline-end: 1px solid var(--line); }
+    .as-cell:last-child { border: 0; }
+    .as-cell small { font: 700 10.5px var(--mono); letter-spacing: .8px; color: #6f7f9a; text-transform: uppercase; }
+    .as-cell b { font: 800 19px var(--mono); color: #dfe8f5; direction: ltr; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .as-cell em { font: 600 12px var(--mono); font-style: normal; color: #7b8aa3; direction: ltr; }
+    .shots img.shot-icon { height: 200px; width: 200px; object-fit: cover; }
+    .as-how { display: flex; flex-direction: column; gap: 10px; background: linear-gradient(150deg, rgba(20,28,50,.7), rgba(9,13,23,.85)); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 20px; }
+    .as-how > div { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: #cbd5e1; line-height: 1.7; }
+    .as-how i { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font: 800 12px var(--mono); font-style: normal; background: var(--term); color: #031a0f; }
+    .as-guide-btn { align-self: flex-start; margin-top: 4px; background: rgba(57,255,143,.1); color: var(--term); border: 1px solid rgba(57,255,143,.4); border-radius: 8px; padding: 8px 16px; font: 700 12.5px var(--mono); cursor: pointer; }
+    .as-rows { background: linear-gradient(150deg, rgba(20,28,50,.7), rgba(9,13,23,.85)); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
+    .as-rows > div { display: flex; justify-content: space-between; gap: 14px; padding: 12px 16px; font-size: 13px; border-bottom: 1px solid var(--line); }
+    .as-rows > div:last-child { border: 0; }
+    .as-rows span { color: #7b8aa3; }
+    .as-rows b { font: 700 12.5px var(--mono); color: #e6eef9; direction: ltr; text-align: end; }
+    .as-report { margin-bottom: 0; color: #ffb347 !important; }
+    @media (max-width: 480px) {
+      .as-hero { height: 220px; }
+      .as-icon { width: 104px; height: 104px; border-radius: 24px; }
+      .as-main { margin-top: -50px; gap: 14px; }
+      .as-titlebox h2 { font-size: 21px; }
+      .as-bigicon { width: 130px; height: 130px; top: 60px; }
+    }
   </style>
 </head>
 <body>
@@ -1334,6 +1380,31 @@
       if (!app) return;
       currentDetail = id;
 
+      const isGame = app.category === 'game';
+      const mode = /offline/i.test(app.subtitle) ? t('offline') : (/online/i.test(app.subtitle) ? t('online') : 'IPA');
+      const banner = app.banner || app.icon;
+      const sm = String(app.size).match(/^([\d.,]+)\s*([A-Za-z]+)$/);
+      const plat = String(app.platform).split('/').map(x => x.trim());
+      const cells = [
+        [t('infoSize'), sm ? sm[1] : app.size, sm ? sm[2] : ''],
+        [t('infoVersion'), app.version, 'IPA'],
+        [t('infoPlatform'), plat[0], plat.slice(1).join(' \u00b7 ')],
+        [t('infoCategory'), isGame ? t('game') : t('appCat'), mode],
+        [t('infoDev'), app.dev, '@' + TG_USER],
+        [t('infoPrice'), t('free'), 'iOS'],
+        [t('infoLang'), 'KU', '+ EN']
+      ];
+      const rows = [
+        [t('provider'), app.dev],
+        [t('infoSize'), app.size],
+        [t('infoVersion'), app.version],
+        [t('infoCategory'), isGame ? t('game') : t('appCat')],
+        [t('compat'), app.platform],
+        [t('infoLang'), t('langs')],
+        [t('infoPrice'), t('free')],
+        [t('fileType'), 'IPA']
+      ];
+
       const media = app.videoUrl ? `
         <div class="sec-label">${L(app, 'videoLabel') || 'Gameplay Preview'}</div>
         <div class="video-box">
@@ -1341,40 +1412,50 @@
             <source src="${app.videoUrl}" type="${app.videoType || (app.videoUrl.endsWith('.mov') ? 'video/quicktime' : 'video/mp4')}">
           </video>
         </div>
-        <a href="${app.videoUrl}" target="_blank" rel="noopener" class="video-fallback">${t('videoFallback')}</a>` : `
-        <div class="sec-label">App Preview</div>
-        <div class="video-box"><img src="${app.posterUrl}" alt="Preview"></div>`;
+        <a href="${app.videoUrl}" target="_blank" rel="noopener" class="video-fallback">${t('videoFallback')}</a>` : '';
+
+      const shots = (app.screens && app.screens.length)
+        ? app.screens.map(u => `<img src="${u}" alt="" loading="lazy">`).join('')
+        : `<img class="shot-icon" src="${app.posterUrl}" alt="" loading="lazy">`;
 
       document.getElementById('detailRoot').innerHTML = `
-        <div class="detail-hero">
-          <div class="glow" style="background-image:url('${app.icon}')"></div>
-          <div class="detail-header">
-            <img src="${app.icon}" alt="${app.name}" class="detail-icon">
-            <div class="detail-title-box">
-              <h2>${app.isNew ? '<span class="badge-new">NEW</span>' : ''}<span>${app.name}</span></h2>
-              <div class="dev">${app.dev}</div>
-              <div class="detail-actions">
-                <a href="${app.downloadUrl}" class="btn-get-large">GET</a>
-                ${app.downloadUrl.includes('github.com') ? `<a href="esign://install?url=${encodeURIComponent(app.downloadUrl)}" class="btn-esign">${t('installEsign')}</a>` : ''}
-                <button class="btn-share fav${isFav(app.id) ? ' on' : ''}" data-fav="${app.id}" aria-label="Favorite" onclick="toggleFav('${app.id}')" style="width:42px;height:42px"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.4 4.8 6.6 4.8c1.9 0 3.5 1 5.4 3.1 1.9-2.1 3.5-3.1 5.4-3.1 3.2 0 4.9 3.2 3.8 6.4-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></button>
-                <button class="btn-share" onclick="shareApp('${app.id}')" aria-label="Share">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
-                </button>
-              </div>
+        <div class="as-hero">
+          <div class="as-banner${app.banner ? ' real' : ''}" style="background-image:url('${banner}')"></div>
+          <img class="as-bigicon" src="${app.icon}" alt="">
+          <button class="as-share" onclick="shareApp('${app.id}')" aria-label="Share">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+          </button>
+        </div>
+        <div class="as-main">
+          <img src="${app.icon}" alt="${app.name}" class="as-icon">
+          <div class="as-titlebox">
+            <h2>${app.isNew ? '<span class="badge-new">NEW</span>' : ''}<span>${app.name}</span></h2>
+            <p class="as-sub">${app.subtitle}</p>
+            <div class="as-actions">
+              <a href="${app.downloadUrl}" class="btn-get-large">GET</a>
+              <span class="as-iap">${t('iapLine')}</span>
+              ${app.downloadUrl.includes('github.com') ? `<a href="esign://install?url=${encodeURIComponent(app.downloadUrl)}" class="btn-esign">${t('installEsign')}</a>` : ''}
+              <button class="btn-share fav${isFav(app.id) ? ' on' : ''}" data-fav="${app.id}" aria-label="Favorite" onclick="toggleFav('${app.id}')"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.4 4.8 6.6 4.8c1.9 0 3.5 1 5.4 3.1 1.9-2.1 3.5-3.1 5.4-3.1 3.2 0 4.9 3.2 3.8 6.4-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></button>
             </div>
           </div>
         </div>
-        <div class="detail-content">
-          ${app.note ? `<div class="note-box"><span>ℹ️</span><p>${L(app, 'note')}</p></div>` : ''}
-          <div class="specs-bar">
-            <div class="spec-item">Size <span>${app.size}</span></div>
-            <div class="spec-item">Version <span>${app.version}</span></div>
-            <div class="spec-item">Platform <span>${app.platform}</span></div>
-          </div>
+        <div class="detail-content as-body">
+          <div class="as-info">${cells.map(c => `<div class="as-cell"><small>${c[0]}</small><b>${c[1]}</b><em>${c[2] || '&nbsp;'}</em></div>`).join('')}</div>
+          ${app.note ? `<div class="note-box"><span>\u2139\ufe0f</span><p>${L(app, 'note')}</p></div>` : ''}
           ${media}
-          ${(app.screens && app.screens.length) ? `<div class="sec-label">Screenshots</div><div class="shots">${app.screens.map(u => `<img src="${u}" alt="" loading="lazy">`).join('')}</div>` : ''}
-          <div class="sec-label">What's New</div>
+          <div class="sec-label">${t('shots')}</div>
+          <div class="shots">${shots}</div>
+          <div class="sec-label">${t('about')}</div>
           <div class="desc-box">${L(app, 'description')}</div>
+          <div class="sec-label">${t('howTo')}</div>
+          <div class="as-how">
+            <div><i>1</i><span>${t('howTo1')}</span></div>
+            <div><i>2</i><span>${t('howTo2')}</span></div>
+            <div><i>3</i><span>${t('howTo3')}</span></div>
+            <button class="as-guide-btn" onclick="openGuide()">${t('openGuide')}</button>
+          </div>
+          <div class="sec-label">${t('information')}</div>
+          <div class="as-rows">${rows.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
           ${app.sha256 ? `
           <div class="sec-label">SHA-256</div>
           <div class="hash-box">
@@ -1382,7 +1463,8 @@
             <button class="copy-btn" onclick="copyHash(this, '${app.sha256}')">${t('copy')}</button>
           </div>` : ''}
           ${(() => { const more = [...appsData.filter(a => a.id !== app.id && a.category === app.category), ...appsData.filter(a => a.id !== app.id && a.category !== app.category)].slice(0, 8); return more.length ? `<div class="sec-label">${t('moreApps')}</div><div class="related">${more.map(a => `<div class="rel" onclick="openDetail('${a.id}')"><img src="${a.icon}" alt="${a.name}" loading="lazy"><span>${a.name}</span></div>`).join('')}</div>` : ''; })()}
-          <a href="${TG_URL}" target="_blank" rel="noopener" class="tg-channel-btn">
+          <a href="${TG_URL}?text=${encodeURIComponent(t('reportMsg') + ' ' + app.name)}" target="_blank" rel="noopener" class="tg-channel-btn as-report">${t('reportIssue')}</a>
+          <a href="${TG_URL}" target="_blank" rel="noopener" class="tg-channel-btn" style="margin-top:10px">
             ${TG_ICON}
             <span>${t('tgChannel')}</span>
           </a>
@@ -1561,7 +1643,12 @@
         s4t: 'کێشەیەک هەیە؟', s4p: 'ئەگەر ئەپ نەکرایەوە یان پرسیارەکێ هەبیت، پەیوەندی ب ئێمە ڤە بکە.',
         tgChannel: 'کەناڵێ مە یێ تێلیگرامی: <bdi>@zarkov_exe3</bdi>',
         videoFallback: 'ئەگەر ڤیدیۆکە کار نەکرد، لێرە بیکەرەوە',
-        copy: 'کۆپی', noApps: 'چ ئەپەک نەهاتە دیتن...', linkCopied: 'لینک کۆپی کرا ✓',
+        copy: 'کۆپی',
+        infoSize: 'قەبارە', infoVersion: 'ڤێرشن', infoPlatform: 'سیستەم', infoCategory: 'جۆر', infoDev: 'گەشەپێدەر', infoPrice: 'تێچوون', infoLang: 'زمان',
+        free: 'ب خۆڕایی', game: 'یاری', appCat: 'بەرنامە', offline: 'بێ ئینتەرنێت', online: 'ئۆنلاین', iapLine: 'ب خۆڕایی • فایلێ IPA',
+        shots: 'سکرینشۆت', about: 'دەربارەی ئەپی', information: 'زانیاری', provider: 'پێشکێشکەر', compat: 'گونجاو ل سەر', langs: 'کوردی، ئینگلیزی', fileType: 'جۆرێ فایلی',
+        howTo: 'چاوا دامەزرێنم؟', howTo1: 'دوگمەیا GET بکە و فایلێ IPA دابەزینە', howTo2: 'ب ESign یان ئامرازەکێ دی ئیمزا بکە', howTo3: 'دابمەزرێنە و ل Settings ئەپی Trust بکە', openGuide: 'ڕێنماییا تەمام 📘',
+        reportIssue: '⚠️ کێشەیەک هەیە؟ ڕاپۆرت بکە', reportMsg: 'سڵاو Zarkov، ئەڤ ئەپە کێشە هەیە:', noApps: 'چ ئەپەک نەهاتە دیتن...', linkCopied: 'لینک کۆپی کرا ✓',
         shareSuffix: ' ل ستۆرێ Zarkov.exe'
       },
       en: {
@@ -1598,7 +1685,12 @@
         s4t: 'Having trouble?', s4p: "If the app won't open or you have a question, contact us.",
         tgChannel: 'Our Telegram channel: <bdi>@zarkov_exe3</bdi>',
         videoFallback: "If the video doesn't play, open it here",
-        copy: 'Copy', noApps: 'No apps found...', linkCopied: 'Link copied ✓',
+        copy: 'Copy',
+        infoSize: 'SIZE', infoVersion: 'VERSION', infoPlatform: 'PLATFORM', infoCategory: 'CATEGORY', infoDev: 'DEVELOPER', infoPrice: 'PRICE', infoLang: 'LANGUAGE',
+        free: 'Free', game: 'Game', appCat: 'App', offline: 'Offline', online: 'Online', iapLine: 'Free • IPA file',
+        shots: 'Screenshots', about: 'About this app', information: 'Information', provider: 'Provider', compat: 'Compatibility', langs: 'Kurdish, English', fileType: 'File type',
+        howTo: 'How to install', howTo1: 'Tap GET and download the IPA file', howTo2: 'Sign it with ESign or another signing tool', howTo3: 'Install it and trust the app in Settings', openGuide: 'Full guide 📘',
+        reportIssue: '⚠️ Problem? Report it', reportMsg: 'Hi Zarkov, this app has a problem:', noApps: 'No apps found...', linkCopied: 'Link copied ✓',
         shareSuffix: ' on Zarkov.exe Store'
       }
     };
