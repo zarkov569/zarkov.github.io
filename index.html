@@ -804,6 +804,14 @@
       .as-titlebox h2 { font-size: 21px; }
       .as-bigicon { width: 130px; height: 130px; top: 60px; }
     }
+
+    .as-variants { margin: 20px 0 0; }
+    .as-variants small { display: block; font: 700 11px var(--mono); letter-spacing: .8px; color: #7b8aa3; text-transform: uppercase; margin-bottom: 8px; }
+    .seg { display: flex; gap: 10px; }
+    .seg button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 11px 8px; border-radius: 12px; cursor: pointer; background: rgba(255,255,255,.04); border: 1px solid var(--line); color: #b6c2d6; transition: .2s; font-family: var(--mono); }
+    .seg button b { font-size: 15px; font-weight: 800; }
+    .seg button em { font-style: normal; font-size: 11px; opacity: .7; direction: ltr; }
+    .seg button.on { background: rgba(57,255,143,.12); border-color: var(--term); color: var(--term); box-shadow: 0 0 20px rgba(57,255,143,.2); }
   </style>
 </head>
 <body>
@@ -1278,11 +1286,15 @@
         isNew: true,
         subtitle: "Online Multiplayer Pool • Mod",
         dev: "Zarkov.exe",
-        icon: "https://lh3.googleusercontent.com/d/1ldw665qF0OtNC0TS9s-g5YaNCgnL0zcd",
+        icon: "https://lh3.googleusercontent.com/d/1NNBdeRD-CTKhQxdTb6fv6HHzrIzAJ1nz",
         size: "—",
-        version: "v56.31.0",
+        version: "Latest",
         platform: "iOS / iPad",
-        downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/56.31.0/ZARKOV.EXE.ipa",
+        downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/56.29.2/8.Ball.Pool.ZF.Crack.ipa",
+        variants: [
+          { label: "ZF Crack", version: "v56.29.2", size: "225.6 MB", downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/56.29.2/8.Ball.Pool.ZF.Crack.ipa" },
+          { label: "Mod 2", size: "95.5 MB", downloadUrl: "https://drive.usercontent.google.com/download?id=1wk-4qeuCAuBsfFc37RpXq1VcBea_4krO&export=download&confirm=t" }
+        ],
         videoUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/video/ScreenRecording_11-10-2026.02-38-01_1.mov",
         posterUrl: "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?w=400&auto=format&fit=crop&q=80",
         description: "نووترین وەشانا یاریا 8 Ball Pool ب ڕەنگەکێ تاریک و سایبەرپانک ل سەر ستۆرێ Zarkov.exe ب دەستکاریا تایبەت و بێ کێشە کار دکەت. ب ئێک کلیک دابەزێنە و چێژێ وەرگرە."
@@ -1342,7 +1354,7 @@
           </div>
           <div class="row-act">
             <button class="fav${isFav(app.id) ? ' on' : ''}" data-fav="${app.id}" aria-label="Favorite" onclick="event.stopPropagation();toggleFav('${app.id}')"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.4 4.8 6.6 4.8c1.9 0 3.5 1 5.4 3.1 1.9-2.1 3.5-3.1 5.4-3.1 3.2 0 4.9 3.2 3.8 6.4-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></button>
-            <a href="${app.downloadUrl}" class="btn-get-small" onclick="event.stopPropagation()">GET</a>
+            ${activeVariants(app).length > 1 ? `<a href="#" class="btn-get-small" onclick="event.preventDefault();event.stopPropagation();openDetail('${app.id}')">GET</a>` : `<a href="${app.downloadUrl}" class="btn-get-small" onclick="event.stopPropagation()">GET</a>`}
           </div>
         `;
         grid.appendChild(card);
@@ -1375,10 +1387,16 @@
       }));
     }
 
-    function openDetail(id) {
-      const app = appsData.find(a => a.id === id);
-      if (!app) return;
+    const detailVar = {};
+    function activeVariants(a) { return (a.variants || []).filter(v => v.downloadUrl && v.downloadUrl.indexOf('PASTE') < 0); }
+    function pickVar(id, i) { detailVar[id] = i; openDetail(id, true); }
+    function openDetail(id, keep) {
+      const base = appsData.find(a => a.id === id);
+      if (!base) return;
       currentDetail = id;
+      const vars = activeVariants(base);
+      const vi = vars.length > 1 ? Math.min(detailVar[id] || 0, vars.length - 1) : 0;
+      const app = Object.assign({}, base, vars.length > 1 ? vars[vi] : {});
 
       const isGame = app.category === 'game';
       const mode = /offline/i.test(app.subtitle) ? t('offline') : (/online/i.test(app.subtitle) ? t('online') : 'IPA');
@@ -1440,6 +1458,7 @@
           </div>
         </div>
         <div class="detail-content as-body">
+          ${vars.length > 1 ? `<div class="as-variants"><small>${t('chooseVer')}</small><div class="seg">${vars.map((v, i) => `<button class="${i === vi ? 'on' : ''}" onclick="pickVar('${app.id}',${i})"><b>${v.label}</b><em>${v.version || ''}</em></button>`).join('')}</div></div>` : ''}
           <div class="as-info">${cells.map(c => `<div class="as-cell"><small>${c[0]}</small><b>${c[1]}</b><em>${c[2] || '&nbsp;'}</em></div>`).join('')}</div>
           ${app.note ? `<div class="note-box"><span>\u2139\ufe0f</span><p>${L(app, 'note')}</p></div>` : ''}
           ${media}
@@ -1473,7 +1492,7 @@
       `;
 
       const page = document.getElementById('detailPage');
-      page.scrollTop = 0;
+      if (!keep) page.scrollTop = 0;
       page.classList.add('active');
       page.setAttribute('aria-hidden', 'false');
       try { history.replaceState(null, '', '#' + id); } catch (e) {}
@@ -1644,6 +1663,7 @@
         tgChannel: 'کەناڵێ مە یێ تێلیگرامی: <bdi>@zarkov_exe3</bdi>',
         videoFallback: 'ئەگەر ڤیدیۆکە کار نەکرد، لێرە بیکەرەوە',
         copy: 'کۆپی',
+        chooseVer: 'ڤێرشنەکێ هەلبژێرە',
         infoSize: 'قەبارە', infoVersion: 'ڤێرشن', infoPlatform: 'سیستەم', infoCategory: 'جۆر', infoDev: 'گەشەپێدەر', infoPrice: 'تێچوون', infoLang: 'زمان',
         free: 'ب خۆڕایی', game: 'یاری', appCat: 'بەرنامە', offline: 'بێ ئینتەرنێت', online: 'ئۆنلاین', iapLine: 'ب خۆڕایی • فایلێ IPA',
         shots: 'سکرینشۆت', about: 'دەربارەی ئەپی', information: 'زانیاری', provider: 'پێشکێشکەر', compat: 'گونجاو ل سەر', langs: 'کوردی، ئینگلیزی', fileType: 'جۆرێ فایلی',
@@ -1686,6 +1706,7 @@
         tgChannel: 'Our Telegram channel: <bdi>@zarkov_exe3</bdi>',
         videoFallback: "If the video doesn't play, open it here",
         copy: 'Copy',
+        chooseVer: 'Choose a version',
         infoSize: 'SIZE', infoVersion: 'VERSION', infoPlatform: 'PLATFORM', infoCategory: 'CATEGORY', infoDev: 'DEVELOPER', infoPrice: 'PRICE', infoLang: 'LANGUAGE',
         free: 'Free', game: 'Game', appCat: 'App', offline: 'Offline', online: 'Online', iapLine: 'Free • IPA file',
         shots: 'Screenshots', about: 'About this app', information: 'Information', provider: 'Provider', compat: 'Compatibility', langs: 'Kurdish, English', fileType: 'File type',
