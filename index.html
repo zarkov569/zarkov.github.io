@@ -790,6 +790,8 @@
     .as-how { display: flex; flex-direction: column; gap: 10px; background: linear-gradient(150deg, rgba(20,28,50,.7), rgba(9,13,23,.85)); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 20px; }
     .as-how > div { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: #cbd5e1; line-height: 1.7; }
     .as-how i { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font: 800 12px var(--mono); font-style: normal; background: var(--term); color: #031a0f; }
+    .as-how-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .as-how-btns .as-guide-btn { margin-top: 0; text-decoration: none; }
     .as-guide-btn { align-self: flex-start; margin-top: 4px; background: rgba(var(--term-rgb),.1); color: var(--term); border: 1px solid rgba(var(--term-rgb),.4); border-radius: 8px; padding: 8px 16px; font: 700 12.5px var(--mono); cursor: pointer; }
     .as-rows { background: linear-gradient(150deg, rgba(20,28,50,.7), rgba(9,13,23,.85)); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
     .as-rows > div { display: flex; justify-content: space-between; gap: 14px; padding: 12px 16px; font-size: 13px; border-bottom: 1px solid var(--line); }
@@ -847,6 +849,11 @@
     .as-inst .ib-ic { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; border: 1.5px solid currentColor; }
     .as-inst.on { background: var(--term); color: #031a0f; border-style: solid; box-shadow: 0 0 26px rgba(var(--term-rgb), .35); }
     .as-inst.on .ib-ic { background: #031a0f; color: var(--term); border-color: #031a0f; }
+
+    .es-ic { width: 20px; height: 20px; border-radius: 6px; object-fit: cover; flex-shrink: 0; vertical-align: middle; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+    .step-ic { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 6px 16px rgba(0,0,0,.5), 0 0 18px rgba(var(--term-rgb), .25); }
+    .btn-esign { align-items: center; }
+    .as-how-btns .as-guide-btn { display: inline-flex; align-items: center; gap: 8px; }
   </style>
 </head>
 <body>
@@ -1024,7 +1031,7 @@
       <div class="step"><div class="step-num">2</div><div><h4 data-i18n="s2t">ئیمزاکرن (Sign)</h4><p data-i18n-html="s2p">فایلێ IPA ب ئامرازەکێ ئیمزاکرنا IPA ئیمزا بکە، چونکە iOS تەنها ئەپێن ئیمزاکری قەبوڵ دکەت.</p></div></div>
       <div class="step"><div class="step-num">3</div><div><h4 data-i18n="s3t">دامەزراندن</h4><p data-i18n-html="s3p">پشتی ئیمزاکرنێ، ئەپ دابمەزرێنە. ئەگەر پێدڤی بوو، ل <b>Settings ← General ← VPN &amp; Device Management</b> ئەپی Trust بکە.</p></div></div>
       <div class="step"><div class="step-num">4</div><div><h4 data-i18n="s4t">کێشەیەک هەیە؟</h4><p data-i18n-html="s4p">ئەگەر ئەپ نەکرایەوە یان پرسیارەکێ هەبیت، پەیوەندی ب ئێمە ڤە بکە.</p></div></div>
-      <div class="step"><div class="step-num">5</div><div><h4 data-i18n="s5t">eSign نینە؟</h4><p data-i18n="s5p">ئەگەر ئامرازێ ئیمزاکرنێ نینە، داخوازا لینکێ eSign ژ مە بکە ل تێلیگرام.</p><a id="guideEsign" class="btn-esign" target="_blank" rel="noopener" style="margin-top:10px" data-i18n="s5b">داخوازا eSign بکە</a></div></div>
+      <div class="step"><img class="step-ic" src="https://lh3.googleusercontent.com/d/1IahomAFS1PKFpNqs7-q3c5prY5IyMTG8" alt="ESign"><div><h4 data-i18n="s5t">eSign نینە؟</h4><p data-i18n="s5p">ئەگەر ئامرازێ ئیمزاکرنێ نینە، داخوازا لینکێ eSign ژ مە بکە ل تێلیگرام.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><a id="esignInstall" class="btn-esign"><img class="es-ic" src="https://lh3.googleusercontent.com/d/1IahomAFS1PKFpNqs7-q3c5prY5IyMTG8" alt=""><span data-i18n="esignInstall">دامەزراندنا ESign</span></a><a id="guideEsign" class="btn-esign" target="_blank" rel="noopener" data-i18n="s5b">داخوازا eSign بکە</a></div></div></div>
       <div class="faq">
         <h3 class="guide-title" style="font-size:17px" data-i18n="faqTitle">پرسیارێن زێدە</h3>
         <details><summary data-i18n="q1">ئەپ نەکرایەوە؟</summary><p data-i18n="a1">پشتڕاست بە کو فایلێ IPA ئیمزا کرییە و Trust کرییە ل Settings ← General ← VPN &amp; Device Management. ئەگەر سێرتیفیکەیت هاتە قەدەغەکرن، ب سێرتیفیکەیتەکێ نوی دووبارە ئیمزا بکە.</p></details>
@@ -1049,6 +1056,8 @@
   <script>
     const TG_USER = "zarkov_exe3";
     const TG_URL = "https://t.me/" + TG_USER;
+    const ESIGN_ICON = "https://lh3.googleusercontent.com/d/1IahomAFS1PKFpNqs7-q3c5prY5IyMTG8";
+    const ESIGN_URL = "itms-services://?action=download-manifest&url=https://github.com/OneANDD/Temp-install/releases/download/Temp/ESign.plist";
     const TG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.4 2.9 10.6c-.9.4-.9 1.2-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8s.6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3-14.3c.3-1.2-.4-1.8-1.5-1.3ZM8.7 13.2l9.9-6.2c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4-1.9-4.8Z"/></svg>';
 
     document.getElementById('tgMini').href = TG_URL;
@@ -1496,7 +1505,7 @@
             <div class="as-actions">
               <a href="${app.downloadUrl}" class="btn-get-large">GET</a>
               <span class="as-iap">${t('iapLine')}</span>
-              ${app.downloadUrl.includes('github.com') ? `<a href="esign://install?url=${encodeURIComponent(app.downloadUrl)}" class="btn-esign">${t('installEsign')}</a>` : ''}
+              ${app.downloadUrl.includes('github.com') ? `<a href="esign://install?url=${encodeURIComponent(app.downloadUrl)}" class="btn-esign"><img class="es-ic" src="${ESIGN_ICON}" alt="">${t('installEsign')}</a>` : ''}
               <button class="btn-share fav${isFav(app.id) ? ' on' : ''}" data-fav="${app.id}" aria-label="Favorite" onclick="toggleFav('${app.id}')"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.4 4.8 6.6 4.8c1.9 0 3.5 1 5.4 3.1 1.9-2.1 3.5-3.1 5.4-3.1 3.2 0 4.9 3.2 3.8 6.4-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></button>
             </div>
           </div>
@@ -1516,7 +1525,7 @@
             <div><i>1</i><span>${t('howTo1')}</span></div>
             <div><i>2</i><span>${t('howTo2')}</span></div>
             <div><i>3</i><span>${t('howTo3')}</span></div>
-            <button class="as-guide-btn" onclick="openGuide()">${t('openGuide')}</button>
+            <div class="as-how-btns"><a class="as-guide-btn" href="${ESIGN_URL}"><img class="es-ic" src="${ESIGN_ICON}" alt="">${t('esignInstall')}</a><button class="as-guide-btn" onclick="openGuide()">${t('openGuide')}</button></div>
           </div>
           <div class="sec-label">${t('information')}</div>
           <div class="as-rows">${rows.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
@@ -1687,7 +1696,7 @@
         tabHome: 'سەرەکی', tabGames: 'یاری', tabApps: 'بەرنامە', tabGuide: 'ڕێنمایی',
         secGames: 'یاری', secApps: 'بەرنامە و مۆد',
         installEsign: '\u26a1 دامەزراندن ل ESign',
-        s5t: 'eSign نینە؟', s5p: 'ئەگەر ئامرازێ ئیمزاکرنێ نینە، داخوازا لینکێ eSign ژ مە بکە ل تێلیگرام.', s5b: '\u2709\ufe0f داخوازا eSign بکە', esignMsg: 'سڵاو Zarkov، من eSign ناڤێت. دشێی لینکێ دامەزراندنا وی بۆ بنێری؟',
+        s5t: 'eSign نینە؟', s5p: 'ئەگەر ئامرازێ ئیمزاکرنێ نینە، ب دوگمەیا خوارێ ESign ڕاستەوخۆ دامەزرێنە. ئەگەر کار نەکر، لینکێ ژ مە ل تێلیگرام داخواز بکە.', esignInstall: 'دامەزراندنا ESign', s5b: '\u2709\ufe0f داخوازا eSign بکە', esignMsg: 'سڵاو Zarkov، من eSign ناڤێت. دشێی لینکێ دامەزراندنا وی بۆ بنێری؟',
         recent: 'نوی زێدەکرایە', catFav: '❤ دڵخواز', noFavs: 'هێشتا چ دڵخواز نینە. ل سەر ❤ بکە.', moreApps: 'ئەپێن دی', favAdded: 'بوو دڵخواز ❤', favRemoved: 'ژ دڵخوازان هاتە لابرن', newLabel: 'نوی',
         faqTitle: 'پرسیارێن زێدە',
         q1: 'ئەپ نەکرایەوە؟', a1: 'پشتڕاست بە کو فایلێ IPA ئیمزا کرییە و Trust کرییە ل Settings ← General ← VPN &amp; Device Management. ئەگەر سێرتیفیکەیت هاتە قەدەغەکرن، ب سێرتیفیکەیتەکێ نوی دووبارە ئیمزا بکە.',
@@ -1732,7 +1741,7 @@
         tabHome: 'Home', tabGames: 'Games', tabApps: 'Apps', tabGuide: 'Guide',
         secGames: 'Games', secApps: 'Apps & Tweaks',
         installEsign: '\u26a1 Install in ESign',
-        s5t: 'No eSign?', s5p: "If you don't have a signing tool, ask us for the eSign link on Telegram.", s5b: '\u2709\ufe0f Request eSign', esignMsg: "Hi Zarkov, I don't have eSign. Can you send me its install link?",
+        s5t: 'No eSign?', s5p: "If you don't have a signing tool, install ESign directly with the button below. If it doesn't work, ask us for the link on Telegram.", esignInstall: 'Install ESign', s5b: '\u2709\ufe0f Request eSign', esignMsg: "Hi Zarkov, I don't have eSign. Can you send me its install link?",
         recent: 'Recently added', catFav: '❤ Favorites', noFavs: 'No favorites yet. Tap the ❤ on any app.', moreApps: 'More apps', favAdded: 'Added to favorites ❤', favRemoved: 'Removed from favorites', newLabel: 'NEW',
         faqTitle: 'FAQ',
         q1: "The app won't open?", a1: 'Make sure the IPA is signed and trusted in Settings → General → VPN &amp; Device Management. If the certificate was revoked, sign it again with a new one.',
@@ -1812,6 +1821,7 @@
       document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
       document.getElementById('langBtn').textContent = rtl ? 'EN' : 'کوردی';
       document.getElementById('requestBtn').href = TG_URL + '?text=' + encodeURIComponent(t('reqMsg'));
+      document.getElementById('esignInstall').href = ESIGN_URL;
       document.getElementById('guideEsign').href = TG_URL + '?text=' + encodeURIComponent(t('esignMsg'));
       promoShown = false;
       filterApps();
