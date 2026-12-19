@@ -760,8 +760,8 @@
     }
 
     /* ================= APP STORE STYLE DETAIL PAGE ================= */
-    #detailPage .detail-nav { position: sticky; top: 0; height: 0; padding: 0; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible; }
-    #detailPage .back-btn { position: absolute; top: calc(12px + env(safe-area-inset-top)); inset-inline-start: 16px; background: rgba(5,5,10,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: rgba(255,255,255,.18); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+    #detailPage .detail-nav, #esignPage .detail-nav { position: sticky; top: 0; height: 0; padding: 0; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible; }
+    #detailPage .back-btn, #esignPage .back-btn { position: absolute; top: calc(12px + env(safe-area-inset-top)); inset-inline-start: 16px; background: rgba(5,5,10,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: rgba(255,255,255,.18); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
     .as-hero { position: relative; height: 270px; overflow: hidden; background: #05050a; }
     .as-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,5,10,.35), transparent 35%, var(--bg) 98%); }
     .as-banner { position: absolute; inset: -30px; background-size: cover; background-position: center; filter: blur(24px) saturate(1.7) brightness(.8); transform: scale(1.15); animation: kenburns 14s ease-in-out infinite alternate; }
@@ -854,6 +854,19 @@
     .step-ic { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 6px 16px rgba(0,0,0,.5), 0 0 18px rgba(var(--term-rgb), .25); }
     .btn-esign { align-items: center; }
     .as-how-btns .as-guide-btn { display: inline-flex; align-items: center; gap: 8px; }
+
+    .es-wrap { max-width: 860px; margin: 16px auto 0; padding: 0 20px; }
+    .es-wrap[hidden] { display: none; }
+    .es-card { position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 16px; cursor: pointer; background: linear-gradient(135deg, rgba(var(--term-rgb), .12), rgba(56,216,255,.07) 60%, rgba(8,14,12,.9)); border: 1px solid rgba(var(--term-rgb), .35); box-shadow: 0 16px 44px rgba(0,0,0,.45), 0 0 40px rgba(var(--term-rgb), .08); transition: transform .15s; }
+    .es-card:active { transform: scale(.985); }
+    .es-card::after { content: ""; position: absolute; top: 0; bottom: 0; width: 35%; left: -60%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); animation: sweep 5s ease-in-out infinite; pointer-events: none; }
+    .es-card-ic { width: 68px; height: 68px; border-radius: 16px; object-fit: cover; flex-shrink: 0; box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 0 24px rgba(var(--term-rgb), .25); }
+    .es-card-tx { flex: 1; min-width: 0; }
+    .es-card-tx h3 { font: 800 19px var(--mono); direction: ltr; text-align: start; }
+    [dir="rtl"] .es-card-tx h3 { text-align: right; }
+    .es-card-tx p { font: 700 12px var(--mono); color: var(--term); margin: 2px 0 6px; direction: ltr; }
+    [dir="rtl"] .es-card-tx p { text-align: right; }
+    .es-card-tx small { display: block; font-size: 12px; color: #8fa0bb; line-height: 1.7; }
   </style>
 </head>
 <body>
@@ -966,6 +979,8 @@
     </div>
   </div>
 
+  <section class="es-wrap" id="esignWrap"></section>
+
   <div class="ticker" id="ticker"></div>
   <div class="ticker" id="recent"></div>
 
@@ -1041,6 +1056,16 @@
       </div>
       <a href="https://t.me/zarkov_exe3" target="_blank" rel="noopener" class="tg-channel-btn" style="margin-top:18px"><bdi>@zarkov_exe3</bdi></a>
     </div>
+  </div>
+
+  <div class="detail-page" id="esignPage" aria-hidden="true">
+    <div class="detail-nav">
+      <button class="back-btn" onclick="closeEsign()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" transform="scale(-1 1) translate(-24 0)"/></svg>
+        <span data-i18n="back">زڤڕین (Store)</span>
+      </button>
+    </div>
+    <div id="esignRoot"></div>
   </div>
 
   <div class="detail-page" id="detailPage" aria-hidden="true">
@@ -1430,7 +1455,7 @@
 
     function filterApps() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const rc = document.getElementById('recent'); if (rc) rc.hidden = !(currentCategory === 'all' && !q);
+      const home = currentCategory === 'all' && !q; const rc = document.getElementById('recent'); if (rc) rc.hidden = !home; const ew = document.getElementById('esignWrap'); if (ew) ew.hidden = !home;
       renderFeatured(q);
       renderApps(appsData.filter(app => {
         const okCat = currentCategory === 'all' || (currentCategory === 'fav' ? isFav(app.id) : app.category === currentCategory);
@@ -1505,7 +1530,7 @@
             <div class="as-actions">
               <a href="${app.downloadUrl}" class="btn-get-large">GET</a>
               <span class="as-iap">${t('iapLine')}</span>
-              ${app.downloadUrl.includes('github.com') ? `<a href="esign://install?url=${encodeURIComponent(app.downloadUrl)}" class="btn-esign"><img class="es-ic" src="${ESIGN_ICON}" alt="">${t('installEsign')}</a>` : ''}
+              ${app.downloadUrl.includes('github.com') && app.downloadUrl.indexOf('itms-services') !== 0 ? `<a href="esign://install?url=${encodeURIComponent(app.downloadUrl)}" class="btn-esign"><img class="es-ic" src="${ESIGN_ICON}" alt="">${t('installEsign')}</a>` : ''}
               <button class="btn-share fav${isFav(app.id) ? ' on' : ''}" data-fav="${app.id}" aria-label="Favorite" onclick="toggleFav('${app.id}')"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.4 4.8 6.6 4.8c1.9 0 3.5 1 5.4 3.1 1.9-2.1 3.5-3.1 5.4-3.1 3.2 0 4.9 3.2 3.8 6.4-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></button>
             </div>
           </div>
@@ -1720,6 +1745,8 @@
         tgChannel: 'کەناڵێ مە یێ تێلیگرامی: <bdi>@zarkov_exe3</bdi>',
         videoFallback: 'ئەگەر ڤیدیۆکە کار نەکرد، لێرە بیکەرەوە',
         copy: 'کۆپی',
+        esSub: 'ئامرازێ ئیمزاکرنا IPA', esCardText: 'بۆ ئیمزاکرن و دامەزراندنا هەمی ئەپێن ستۆرێ', esDesc: 'ESign ئامرازێ ئیمزاکرنا IPA یە ل سەر ئایفۆن و ئایپاد. iOS تەنها ئەپێن ئیمزاکری دامەزرینیت، بۆیە پێدڤی ب ڤی ئامرازی هەیە دا فایلێن IPAیێن ستۆرێ ئیمزا بکەی و دامەزرێنی.',
+        esNote: 'ئەڤ لینکە تەنها ل Safari کار دکەت.', esS1: 'دوگمەیا GET بکە ل Safari دا ESign دابمەزرێت', esS2: 'ل Settings ← General ← VPN & Device Management ئەپی Trust بکە', esS3: 'ESign ڤەکە، فایلێ IPA بینە ناڤ، ئیمزا بکە و دابمەزرێنە', esHelp: 'کێشە هەیە؟ ل تێلیگرامێ بنڤیسە', esHelpMsg: 'سڵاو Zarkov، ESign دامەزراندنا وی کێشەیە:',
         themeTitle: 'ڕەنگێ ستۆرێ', sound: 'دەنگ', recentViewed: 'دوماهیک ڤەکری', clear: 'پاقژکرن',
         instMark: 'ئەز ڤێ دامەزراندم', instDone: 'دامەزرایە ✓', instOn: 'وەک دامەزرایی هاتە نیشانکرن ✓', instOff: 'نیشانا دامەزراندنێ هاتە لابرن',
         chooseVer: 'ڤێرشنەکێ هەلبژێرە',
@@ -1765,6 +1792,8 @@
         tgChannel: 'Our Telegram channel: <bdi>@zarkov_exe3</bdi>',
         videoFallback: "If the video doesn't play, open it here",
         copy: 'Copy',
+        esSub: 'IPA signing tool', esCardText: 'To sign and install every app from the store', esDesc: 'ESign is an IPA signing tool for iPhone and iPad. iOS only installs signed apps, so you need this tool to sign the IPA files from the store and install them.',
+        esNote: 'This link only works in Safari.', esS1: 'Tap GET in Safari to install ESign', esS2: 'Trust the app in Settings → General → VPN & Device Management', esS3: 'Open ESign, import the IPA file, sign it and install it', esHelp: 'Problem? Message us on Telegram', esHelpMsg: 'Hi Zarkov, I have a problem installing ESign:',
         themeTitle: 'Store color', sound: 'Sound', recentViewed: 'Recently viewed', clear: 'Clear',
         instMark: 'Mark as installed', instDone: 'Installed ✓', instOn: 'Marked as installed ✓', instOff: 'Installed mark removed',
         chooseVer: 'Choose a version',
@@ -1827,7 +1856,7 @@
       filterApps();
       if (typeof updateGateBtn === 'function') updateGateBtn();
       if (typeof renderTicker === 'function') renderTicker();
-      if (typeof buildThemeMenu === 'function') { buildThemeMenu(); renderRecent(); renderChips(); }
+      if (typeof buildThemeMenu === 'function') { buildThemeMenu(); renderRecent(); renderChips(); renderEsignCard(); }
       if (currentDetail) openDetail(currentDetail);
     }
     function toggleLang() {
@@ -1863,7 +1892,7 @@
       if (a) confetti(e.clientX, e.clientY);
     }, true);
 
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDetail(); closeGuide(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDetail(); closeGuide(); closeEsign(); } });
 
 
     // ---------- Join gate (honor system, not verified) ----------
@@ -1908,7 +1937,7 @@
       document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === k));
     }
     function navTo(k) {
-      closeDetail(); closeGuide();
+      closeDetail(); closeGuide(); closeEsign();
       if (k === 'guide') { openGuide(); return; }
       const idx = { home: 0, games: 1, apps: 2 }[k];
       document.querySelectorAll('.cat-btn')[idx].click();
@@ -2259,6 +2288,52 @@
       if (e.key === '`' && !e.target.closest('input,textarea')) { e.preventDefault(); const ov = document.getElementById('termOverlay'); ov.hidden ? openTerm() : closeTerm(); }
       if (e.key === 'Escape') closeTerm();
     });
+
+    // ---------- Dedicated ESign card + page ----------
+    function renderEsignCard() {
+      const b = document.getElementById('esignWrap'); if (!b) return;
+      b.innerHTML = `<div class="es-card" onclick="openEsign()">
+        <img class="es-card-ic" src="${ESIGN_ICON}" alt="ESign">
+        <div class="es-card-tx"><h3>ESign</h3><p>${t('esSub')}</p><small>${t('esCardText')}</small></div>
+        <a class="btn-get-small" href="${ESIGN_URL}" onclick="event.stopPropagation()">GET</a>
+      </div>`;
+    }
+    function openEsign() {
+      document.getElementById('esignRoot').innerHTML = `
+        <div class="as-hero">
+          <i class="sheet-grab"></i>
+          <div class="as-banner" style="background-image:url('${ESIGN_ICON}')"></div>
+          <img class="as-bigicon" src="${ESIGN_ICON}" alt="">
+        </div>
+        <div class="as-main">
+          <div class="as-icon-wrap" id="tiltEs"><img src="${ESIGN_ICON}" alt="ESign" class="as-icon"><i class="holo"></i></div>
+          <div class="as-titlebox">
+            <h2><span>ESign</span></h2>
+            <p class="as-sub">${t('esSub')}</p>
+            <div class="as-actions"><a href="${ESIGN_URL}" class="btn-get-large">GET</a><span class="as-iap">${t('iapLine')}</span></div>
+          </div>
+        </div>
+        <div class="detail-content as-body">
+          <div class="note-box" style="margin-top:22px"><span>\u2139\ufe0f</span><p>${t('esNote')}</p></div>
+          <div class="sec-label" style="margin-top:22px">${t('about')}</div>
+          <div class="desc-box">${t('esDesc')}</div>
+          <div class="sec-label">${t('howTo')}</div>
+          <div class="as-how">
+            <div><i>1</i><span>${t('esS1')}</span></div>
+            <div><i>2</i><span>${t('esS2')}</span></div>
+            <div><i>3</i><span>${t('esS3')}</span></div>
+          </div>
+          <a href="${TG_URL}?text=${encodeURIComponent(t('esHelpMsg'))}" target="_blank" rel="noopener" class="tg-channel-btn as-report">${t('esHelp')}</a>
+          <div class="sticky-get"><b>ESign</b><a href="${ESIGN_URL}" class="btn-get-large">GET</a></div>
+        </div>`;
+      const tw = document.getElementById('tiltEs'); if (tw) bindTilt(tw);
+      const pg = document.getElementById('esignPage');
+      pg.scrollTop = 0; pg.classList.add('active'); pg.setAttribute('aria-hidden', 'false');
+    }
+    function closeEsign() {
+      const pg = document.getElementById('esignPage');
+      pg.classList.remove('active'); pg.setAttribute('aria-hidden', 'true');
+    }
 
     // ---------- Theme picker ----------
     let _tc = '#39ff8f';
