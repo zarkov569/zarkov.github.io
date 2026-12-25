@@ -2076,7 +2076,7 @@
     }
     function renderTicker() {
       const box = document.getElementById('ticker');
-      const order = ['mytv', 'picsart', 'alight', 'poppy', 'bully', 'pubg', 'icinema', 'youtube', 'gta5', 'sanandreas'];
+      const order = ['efootball', 'mytv', 'picsart', 'alight', 'poppy', 'bully', 'pubg', 'icinema', 'youtube', 'gta5', 'sanandreas'];
       const items = order.map(id => appsData.find(a => a.id === id)).filter(Boolean);
       if (!items.length) { box.innerHTML = ''; return; }
       box.innerHTML = `<div class="rail"><div class="rail-head">${t('recent')}</div><div class="related">${items.map((a, i) => `<div class="rel" onclick="openDetail('${a.id}')">${i < 3 ? '<em class="nw" style="font-style:normal">' + t('newLabel') + '</em>' : ''}<img src="${a.icon}" alt="${a.name}" loading="lazy"><span>${a.name}</span></div>`).join('')}</div></div>`;
@@ -2736,6 +2736,23 @@
 
     (function(){ var z=document.querySelector('.zimg'), m=document.getElementById('heroMascot'); if(z&&m) m.src=z.src; })();
     appsData.push({
+      id: "efootball",
+      name: "eFootball VIP",
+      category: "game",
+      isNew: true,
+      subtitle: "Football Simulation \u2022 VIP",
+      dev: "Zarkov.exe",
+      icon: "https://lh3.googleusercontent.com/d/1E0xnwWEK2VY5s-2mUvBDxV969I6gruC4",
+      size: "3.54 GB",
+      version: "VIP",
+      note: "ئەڤ ئەپە ل سەر Mega.nz یە، نە ژ GitHub یان Google Drive. دوگمەیا GET تە دبەتە ماڵپەڕێ Mega، ل وێرێ دوگمەیا Download بکە دا فایل دابەزیت.",
+      platform: "iOS / iPad",
+      downloadUrl: "https://mega.nz/file/8esxibBC#00zyJdo390ypHE2ovns7YFkg3veFk-CP7x5zq-rwtME",
+      videoUrl: "",
+      posterUrl: "https://lh3.googleusercontent.com/d/1E0xnwWEK2VY5s-2mUvBDxV969I6gruC4",
+      description: "یاریا eFootball ڤێرشنا VIP بۆ ئایفۆن و ئایپاد. فایلێ IPA ژ Mega.nz دابەزینە، ئیمزا بکە و دابمەزرێنە. قەبارا یاریێ 3.54GB یە، بۆیە پشتڕاست بە ل سەر ئامێرێ تە جهێ پێدڤی هەیە."
+    });
+    appsData.push({
       id: "mytv",
       name: "MyTV+",
       category: "tweak",
@@ -2752,6 +2769,7 @@
       description: "ئەپا MyTV+ بۆ ئایفۆن و ئایپاد، بۆ سەیرکرنا کەناڵێن تەلەڤزیۆنێ و وەرزشێ. فایلێ IPA دابەزینە، ئیمزا بکە و دابمەزرێنە."
     });
     EN.mytv = { description: 'MyTV+ for iPhone and iPad, for watching TV channels and sports. Download the IPA file, sign it and install it.' };
+    EN.efootball = { description: 'eFootball VIP for iPhone and iPad. Download the IPA file from Mega.nz, sign it and install it. The game is 3.54GB, so make sure you have enough free space.', note: 'This app is hosted on Mega.nz, not GitHub or Google Drive. The GET button opens the Mega page \u2014 tap Download there to get the file.' };
     initLang();
     renderTicker();
     initMatrix();
