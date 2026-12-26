@@ -925,6 +925,9 @@
     .spin-go { width: 100%; padding: 13px; border-radius: 12px; }
     .spin-go:disabled { opacity: .5; cursor: not-allowed; }
     .spin-result { margin-top: 14px; font: 700 13.5px var(--mono); color: var(--term); }
+
+    .as-feat { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 10px; }
+    .as-feat span { font: 800 11.5px var(--mono); letter-spacing: .4px; color: var(--term); background: rgba(var(--term-rgb), .1); border: 1px solid rgba(var(--term-rgb), .35); padding: 5px 11px; border-radius: 999px; direction: ltr; }
   </style>
 </head>
 <body>
@@ -1256,10 +1259,10 @@
         subtitle: "Open World Action • Offline",
         dev: "Zarkov.exe",
         icon: "https://github.com/zarkov569/zarkov.github.io/releases/download/record/IMG_5814.jpeg",
-        size: "95.2mb",
+        size: "—",
         version: "v4.0",
         platform: "iOS / iPad",
-        downloadUrl: "https://zarkovbot-production.up.railway.app/f/mdoMskB2UJxUjdjS9KeKWg/index.html",
+        downloadUrl: "https://drive.usercontent.google.com/download?id=1nOy0ih8EE7vv_5wdnuxuWEeCUwTSMEqA&export=download&confirm=t",
         videoUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/ferkari/2139935373094427311.mp4",
         videoLabel: "فێرکاری دامەزراندن (Tutorial)",
         posterUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/record/IMG_5814.jpeg",
@@ -1389,7 +1392,7 @@
         size: "29.2 MB",
         version: "v2.1.11",
         platform: "iOS / iPad",
-        downloadUrl: "https://zarkovbot-production.up.railway.app/f/rohG0uWQ_HAGnqz-AfgnGg/index.html",
+        downloadUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/films/iCinema-iOS-2.1.11.ipa",
         videoUrl: "",
         posterUrl: "https://github.com/zarkov569/zarkov.github.io/releases/download/film/IMG_5874.jpeg",
         description: "ئەپا iCinema ڤێرشنا v2.1.11 بۆ ئایفۆن و ئایپاد، بۆ سەیرکرنا فیلم و زنجیرەیان."
@@ -1634,6 +1637,7 @@
           <div class="as-titlebox">
             <h2>${app.isNew ? '<span class="badge-new">NEW</span>' : ''}<span>${app.name}</span></h2>
             <p class="as-sub">${app.subtitle}</p>
+            ${(app.features && app.features.length) ? `<div class="as-feat">${app.features.map(f => `<span>${f}</span>`).join('')}</div>` : ''}
             <div class="as-actions">
               <a href="${app.downloadUrl}" class="btn-get-large">GET</a>
               <span class="as-iap">${t('iapLine')}</span>
@@ -2740,17 +2744,18 @@
       name: "eFootball VIP",
       category: "game",
       isNew: true,
-      subtitle: "Football Simulation \u2022 VIP",
+      subtitle: "Football Simulation \u2022 Infinite Coins",
+      features: ["Coins: \u221e", "Other Coins: \u221e", "All: \u221e"],
       dev: "Zarkov.exe",
       icon: "https://lh3.googleusercontent.com/d/1E0xnwWEK2VY5s-2mUvBDxV969I6gruC4",
       size: "3.54 GB",
       version: "VIP",
-      note: "ئەڤ ئەپە ل سەر Mega.nz یە، نە ژ GitHub یان Google Drive. دوگمەیا GET تە دبەتە ماڵپەڕێ Mega، ل وێرێ دوگمەیا Download بکە دا فایل دابەزیت.",
+      note: "ئەڤ ئەپە ل سەر GoFile یە، نە ژ GitHub یان Google Drive. دوگمەیا GET تە دبەتە ماڵپەڕێ GoFile، ل وێرێ دوگمەیا Download بکە دا فایل دابەزیت.",
       platform: "iOS / iPad",
-      downloadUrl: "https://mega.nz/file/8esxibBC#00zyJdo390ypHE2ovns7YFkg3veFk-CP7x5zq-rwtME",
+      downloadUrl: "https://gofile.io/d/SekM1HDN",
       videoUrl: "",
       posterUrl: "https://lh3.googleusercontent.com/d/1E0xnwWEK2VY5s-2mUvBDxV969I6gruC4",
-      description: "یاریا eFootball ڤێرشنا VIP بۆ ئایفۆن و ئایپاد. فایلێ IPA ژ Mega.nz دابەزینە، ئیمزا بکە و دابمەزرێنە. قەبارا یاریێ 3.54GB یە، بۆیە پشتڕاست بە ل سەر ئامێرێ تە جهێ پێدڤی هەیە."
+      description: "یاریا eFootball ڤێرشنا VIP بۆ ئایفۆن و ئایپاد، ب هاکێن سەربن: Coins بێ سنوور (Infinity)، Other Coins بێ سنوور (Infinity)، و هەمی شتێن ناڤ یاریێ بێ سنوور (Infinity). فایلێ IPA ژ Mega.nz دابەزینە، ئیمزا بکە و دابمەزرێنە. قەبارا یاریێ 3.54GB یە، بۆیە پشتڕاست بە ل سەر ئامێرێ تە جهێ پێدڤی هەیە."
     });
     appsData.push({
       id: "mytv",
@@ -2769,7 +2774,7 @@
       description: "ئەپا MyTV+ بۆ ئایفۆن و ئایپاد، بۆ سەیرکرنا کەناڵێن تەلەڤزیۆنێ و وەرزشێ. فایلێ IPA دابەزینە، ئیمزا بکە و دابمەزرێنە."
     });
     EN.mytv = { description: 'MyTV+ for iPhone and iPad, for watching TV channels and sports. Download the IPA file, sign it and install it.' };
-    EN.efootball = { description: 'eFootball VIP for iPhone and iPad. Download the IPA file from Mega.nz, sign it and install it. The game is 3.54GB, so make sure you have enough free space.', note: 'This app is hosted on Mega.nz, not GitHub or Google Drive. The GET button opens the Mega page \u2014 tap Download there to get the file.' };
+    EN.efootball = { description: 'eFootball VIP for iPhone and iPad, fully hacked: Coins Infinity, Other Coins Infinity, and everything in the game set to Infinity. Download the IPA file from Mega.nz, sign it and install it. The game is 3.54GB, so make sure you have enough free space.', note: 'This app is hosted on GoFile, not GitHub or Google Drive. The GET button opens the GoFile page \u2014 tap Download there to get the file.' };
     initLang();
     renderTicker();
     initMatrix();
